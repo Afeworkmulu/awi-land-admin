@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የከተማ መሬት ልማት ቡድን</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Chart.js for graphs/pie charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Page background */
+        body#ur {
+            background-image: url("imge folder/flower.jpeg");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        /* Page heading */
+        #hu {
+            text-align: center;
+            color: #fff;
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            background-color: rgba(26, 74, 158, 0.85);
+            padding: 18px 20px;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: textMove 15s linear infinite;
+        }
+
+        .team-leader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .team-leader img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #1a4a9e;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .team-leader p {
+            margin-top: 12px;
+            font-weight: bold;
+            color: #fff;
+            font-size: 1rem;
+            background: rgba(26, 74, 158, 0.75);
+            padding: 6px 18px;
+            border-radius: 20px;
+        }
+
+        /* Content area */
+        .page-content {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .page-content h2 {
+            color: #1a4a9e;
+            margin-bottom: 15px;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+        }
+
+        .page-content p {
+            font-size: clamp(0.88rem, 2vw, 1rem);
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        /* Cards */
+        .info-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            border-top: 4px solid #1a4a9e;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            line-height: 1.7;
+            color: #222;
+            transition: transform 0.2s;
+            height: 100%;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .info-card.c2 {
+            border-top-color: rgb(37, 165, 47);
+        }
+
+        .info-card.c3 {
+            border-top-color: rgb(27, 218, 218);
+        }
+
+        .info-card.c4 {
+            border-top-color: rgb(177, 15, 155);
+        }
+
+        /* Custom navbar color to match site theme */
+        .navbar-custom {
+            background-color: #1a4a9e;
+        }
+
+        .navbar-custom .nav-link {
+            color: #fff !important;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #cfe0ff !important;
+        }
+
+        /* Report section */
+        .report-section {
+            background-color: hwb(223 91% 6%);
+            border-radius: 30px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color: hsl(0, 82%, 2%);
+            padding: 40px 25px;
+        }
+
+        .report-section h1.report-title {
+            background-color: aqua;
+            color: #111;
+            border-radius: 20px;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .report-section .w {
+            background-color: rgb(71, 189, 204);
+            border-radius: 10px;
+            text-align: center;
+            color: #111;
+            padding: 10px;
+        }
+
+        .report-section p {
+            text-align: justify;
+        }
+
+        /* Chart cards */
+        .chart-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            height: 100%;
+        }
+
+        .chart-card h5 {
+            color: #1a4a9e;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        .chart-card canvas {
+            max-height: 280px;
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            #hu {
+                font-size: 0.85rem;
+                padding: 12px 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #hu {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body id="ur">
+
+    <!-- PAGE HEADING -->
+    <header>
+        <h1 id="hu">እንኳን ወደ ከተማ መሬት ልማት ቡደን በሠላም መጡ!</h1>
+    </header>
+
+    <!-- NAVBAR (Bootstrap) -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent"
+                aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="land.html" id="bl">የመሬት አስተዳደር ቡድን</a></li>
+                    <li class="nav-item"><a class="nav-link" href="landuse.html" id="bu">የመሬት አጠቃቀም ቡድን</a></li>
+                    <li class="nav-item"><a class="nav-link" href="landcompo.html" id="bc">ካሳ ትመና ቡድን</a></li>
+                    <li class="nav-item"><a class="nav-link" href="investm.html" id="bin">የመሬት ኢንቨስትመንት ቡድን</a></li>
+                    <li class="nav-item"><a class="nav-link" href="serving.html" id="bsr">የቅየሳ ቡድን</a></li>
+                    <li class="nav-item"><a class="nav-link" href="infra.html" id="binf">የመሬት መሠረተ ልማት ዲዛይን ዝግጅት ቡድን</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">ወደ ዋና ገፅ ይመለሱ</a></li>
+                </ul>
+
+                <!-- Right-side dropdown, now using Bootstrap dropdown -->
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle text-white" href="#" role="button" id="rightMenuBtn"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        ☰
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="rightMenuBtn">
+                        <li><a class="dropdown-item" href="index.html">🏠 Home</a></li>
+                        <li><a class="dropdown-item" href="#">⚙️ Services</a></li>
+                        <li><a class="dropdown-item" href="Gallery.html">📁 Files</a></li>
+                        <li><a class="dropdown-item" href="contactUs.html">📞 Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- TEAM LEADER -->
+    <div class="team-leader">
+        <img src="imgefolder/ayshu.jpg" alt="Leader of the Surveying Team">
+        <p> አቶ አይሸሽም ውዱ<br>የከተማ መሬት አስተዳደር ቡድን መሪ</p>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="page-content container">
+        <h2>ስለ ከተማ መሬት ልማት ቡድን</h2>
+        <p>የከተማ መሬት አቅርቦታ እና አስተዳድር አሰራሮችን እና ህጋዊ ማዕቀፎችን የሚከተተል እና የሚተገበርበት ቡድን ነው፡፡</p>
+
+        <div class="row g-4 mt-2">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="info-card c1">
+                    <strong>ተግባር 1</strong><br>
+                    በከተሞች ማስፋፈያ እና በመሃል ከተማ ለተለያዩ አገልግሎቶች የሚውል መሬት መሰረተ-ልማት እንዲዘጋጁ ማድረግ፡፡
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="info-card c2">
+                    <strong>ተግባር 2</strong><br>
+                    በከተሞች በዘመናዊ መንገድ ወይም አሰራር የተደገፈ የሊዝ አፈጻጸም ተግባራዊ በማድረግ የከተማ መሬት አቅርቦት እንዲከወን ማድረግ፡፡
+                    በከተሞች በኪራይ እና በሊዝ ለተጠቃሚዎች የተላለፉ ይዞታዎች በውላቸው መሰረት ተገቢውን የሊዝ እና የኪራይ ክፍያ በወቅቱ እንዲከፍሉ ማድረግ፡፡
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="info-card c3">
+                    <strong>ተግባር 3</strong><br>
+                    በመምሪያው ስር ባሉ ከተሞች የይዞታ ፋይሎች በሃርድ እና በሶፍት ኮፒ ተደራጅቶ እንዲያዝ ማድረግ፡፡
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="info-card c4">
+                    <strong>ተግባር 4</strong><br>
+                    የከተማ ይዞታ ማረጋገጫ የምስክር ወረቀት /ካርታ የሌላቸውን ይዞታዎች ህጋዊነት በማረጋገጥ ከተሞች የከተማ ቦታ የይዞታ ማረጋገጫ ሰነድ እንዲሰጣቸው ማድረግ፡፡
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- BUDGET YEAR REPORT -->
+    <main class="report-section container mt-4 mb-4">
+        <h1 class="report-title">የከተማ መሬት ልማት አስተዳደር ቡድን የ2018 በጀት ዓመት በሰኔ ወር የተከናወኑ ዋና ዋና ተግባራት ሪፖርት፡-</h1>
+        <hr>
+
+        <!-- CHARTS: Performance summary -->
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-md-4">
+                <div class="chart-card">
+                    <h5>የአፈጻጸም መቶኛ (ጫራታ / ምደባ / ጠቅላላ)</h5>
+                    <canvas id="performanceBarChart"></canvas>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="chart-card">
+                    <h5>በጫራታ የተዘጋጀ ቦታ - እቅድ vs ክንዉን (ሄ/ር)</h5>
+                    <canvas id="lotteryPieChart"></canvas>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="chart-card">
+                    <h5>ለምደባ መሬት ዝግጅት በዘርፍ (ክንዉን፣ ሄ/ር)</h5>
+                    <canvas id="allocationDoughnutChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="w">1 ከቁልፍ ተግባር አኳያ</h2>
+        <hr>
+        <p> ለሁሉም የቡድኑ ሰራተኞች እስከ ታችኛዉ ከተሞች ድረስ የ2017 በጀት ዓመት የስድደስት ወር የBSC ዉጤት ለሚመለከተዉ ጸድቆ ተልኳል፡፡</p>
+        <p> የ2017 በጀት ዓመት የስድስት ወር የBSC ዉጤትና የ2018 በጀት ዓመት የስድስት ወር እቅድ ለሁሉም ሰራተኞች ተሰጥቷል፡</p>
+        <p> የ2018 በጀት ዓመት በአጭር በመካከለኛና በረጅም ጊዜ የሚፈቱ የመልካም አስተዳደር ችግሮች ታቅደዋል፡፡</p>
+        <p> የ2018 በጀት ዓመት የፊዚካል እቅድ ታቅዷል፡፡</p>
+        <p> የተግበራት ግምገማ በቡድኑ እቅድ 24ክንዉን 24 ጊዜ ተገምግሟል፡፡</p>
+        <p> የእርስበርስ መማማር በ12 ወራት የተሸነሸነ እና አጠቃላይ የቁልፍ ተግባር እቅድ ተዘጋጅቷል፡፡</p>
+        <p> የእርስበርስ መማማር በፕሮግራም እቅድ 12 ክንዉን 12 ጊዜ ተካሂዷል፡፡</p>
+        <p> የ1ኛዉ ሩብ ዓመት ቼክ ሊስት በማዘጋጀት ለከተሞች እንዲደርስ ተደረጓል፡፡</p>
+        <p> የ2017 በጀት ዓመት እቅድ አፈጻጸም ግምገማና የ2018 በጀት ዓመት እቅድ ኦረንቴሽን በመምሪያ ደረጃ ከታቸኞች ቡድን መሪዎች ጋር ከባለፈዉ አፈጻጸም በመነሳት በቀጣይ
+            ትኩረት ሰጥተዉ
+            እንዲሰሩ የጋራ ግንዛቤ ተፈጥሯል፡፡</p>
+        <p> የይዞታ ማረጋገጫ ምስክር ወረቀት/ካርታ አዘገጃጀት፣ ትክ አሰጣት እና የማምከን ስረዓት መወሰኛ መመሪያ ቁጥር 05/2017 መሰረት ስልጠና በዞን ደረጃ የተሰጠ ሲሆን
+            የስልጠናዉ ታሳታፊ
+            ብዛት ወንድ 22 ሴት 2 ድምር 24 ፡፡ <br>በልዩልዩ መመሪያዎች በሰባት ከተሞች ስልጠና የተሰጠ ሲሆን የተሳታፊ ብዛት ወ 21 ሴ 15 ድምር 36 በጠቅላላ ወ 43 ሴ
+            17 ድምር 60</p>
+        <p> በ1ኛዉ ሩብ ዓመት በቼክሊስቱ መሰረት ከተሞችን በአካል ድጋፍ ተደርጓል፡፡</p>
+        <p>ሁለተኛዉ ሩብ ዓመት ቼክ ሊስት መሰረት ከተሞችን በአካል ድጋፍ ተደርጓል፡፡</p>
+        <p> የሁለተኛዉ አጋማሽ ለሰራተኛዉ እቅድ ታቅዶ ተሰጥቷል፡፡</p>
+        <p> የሁለተኛዉ ሩብ ዓመት ግብረ መልስ ተዘጋጅቶ ለከተሞች ተሰጥቷል፡፡</p>
+        <p> የሶስተኛዉ ሩብ ዓመት ቼክሊስት ተዘጋጅቶ ለከተሞች ተሰጥቷል፡፡</p>
+        <p> የአራተኛዉ ሩብ ዓመት ቼክ ሊስት መሰረት ከተሞችን በአካል ድጋፍ ተደርጓል፡፡</p>
+
+        <h1 class="w">2. የአበይት ተግባራት አፈጻጸም</h1>
+        <h2 class="w">2.1 በ54 ከተሞች ማስፋፊያና በመሃል ከተማ ለተለያዩ አገልግሎቶች የሚውል 396 ሄ/ር መሬት መሰረተ-ልማት ተሟልቶለት እንዲዘጋጅ ይደረጋል</h2>
+        <h2 class="w">2.1.1 ቦታ ዝግጅት ለጫራታ</h2>
+        <p> መኖሪያ በዚህ ወር 0.635 ሄ/ር እስከዚህ ወር 18.635 ሄ/ር ክንዉን የዚህ ወር 0.85167 ሄ/ር አስከዚህ ወር 11.02944 ሄ/ር</p>
+        <p> የንግድ በዚህ ወር 0.635 ሄ/ር እስከዚህ ወር 18.635 ሄ/ር ክንዉን የዚህ ወር 0 ሄ/ር አስከዚህ ወር 22.966 ሄ/ር</p>
+        <p> ሌሎች እቅድ በዚህ ወር 0 ሄ/ር እስከዚህ ወር 0 ሄ/ር ክንዉን የዚህ ወር 0 ሄ/ር አስከዚህ ወር 0.083 ሄ/ር</p>
+        <p> <strong>በድምሩ በጫራታ የተዘጋጀ</strong> እቅድ በዚህ ወር 1.27 ሄ/ር እስከዚህ ወር 37.27 ሄ/ር ክንዉን የዚህ ወር 0.85167 ሄ/ር አስከዚህ ወር
+            34.0787386 ሄ/ር አፈጻጸም 91.44</p>
+        <hr>
+        <h1 class="w">2.1.2 ለምደባ መሬት ዝግጅት</h1>
+        <p> መኖሪያ የትክ በዚህ ወር 2 ሄ/ር እስከዚህ ወር 60 ሄ/ር ክንዉን የዚህ ወር 0.03 ሄ/ር አስከዚህ ወር 98.7998 ሄ/ር</p>
+        <p> የንግድ በዚህ ወር 2 ሄ/ር እስከዚህ ወር 60 ሄ/ር ክንዉን የዚህ ወር 0 ሄ/ር አስከዚህ ወር 4.385 ሄ/ር</p>
+        <p> ለኢንዱስትሪ በዚህ ወር 5 ሄ/ር እስከዚህ ወር 70 ሄ/ር ክንዉን የዚህ ወር 0 ሄ/ር አስከዚህ ወር 44.5126 ሄ/ር</p>
+        <p> አስተዳዳራዊ በዚህ ወር 1 ሄ/ር እስከዚህ ወር 4 ሄ/ር ክንዉን የዚህ ወር 0 ሄ/ር አስከዚህ ወር 0.3641 ሄ/ር</p>
+        <p> ለማህበራዊ ተቋም በዚህ ወር 1 ሄ/ር እስከዚህ ወር 6 ሄ/ር ክንዉን የዚህ ወር 0.16 ሄ/ር አስከዚህ ወር 3.4726 ሄ/ር</p>
+        <p> የስራ እድል በዚህ ወር 2 ሄ/ር እስከዚህ ወር 20 ሄ/ር ክንዉን የዚህ ወር 4.457 ሄ/ር አስከዚህ ወር 15.4811 ሄ/ር</p>
+        <p> ለህብረት ስራ ማህበር በዚህ ወር 50 ሄ/ር እስከዚህ ወር 557 ሄ/ር ክንዉን የዚህ ወር 14.37 ሄ/ር አስከዚህ ወር 523.7765 ሄ/ር</p>
+        <p> ሌሎች በዚህ ወር 0 ሄ/ር እስከዚህ ወር 0 ሄ/ር ክንዉን የዚህ ወር 0 ሄ/ር አስከዚህ ወር 28.7566 ሄ/ር</p>
+        <p> በድምሩ ለምደባ መሬት ዝግጅት እቅድ በዚህ ወር 63 ሄ/ር እስከዚህ ወር 777 ሄ/ር ክንዉን የዚህ ወር 18.147 ሄ/ር አስከዚህ ወር 721.0487 ሄ/ር አፈጻጸም
+            92.8</p>
+        <p> በጠቅላላ ለምደባና በጫራታ የተዘጋጀ ቦታ እቅድ የዚህ 64.27 ሄ/ር እስከዚህ 814.27 ሄ/ር ክንዉን የዚህ 21.368 ሄ/ር እስከዚህ 755.127 ሄ/ር አፈጻጸም
+            92.74</p>
+
+        <h1>2.1.3 መሬት ባንኪንግ</h1>
+        <p> ከቦታ ዝግጅት ባንክ የሆነ ቦታ እቅድ የዚህ 64.27ሄ/ር እስከዚህ 814.27 ሄ/ር ክንዉን የዚህ 21.368 ሄ/ር እስከዚህ 755.127 ሄ/ር አፈጻጸም 92.74</p>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer text-center py-3">
+        <p class="copyright mb-0">&copy; All Rights Reserved</p>
+    </footer>
+
+    <!-- Bootstrap JS Bundle (needed for navbar toggler & dropdown) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Chart.js graphs -->
+    <script>
+        // 1. Bar chart: overall performance percentages
+        new Chart(document.getElementById('performanceBarChart'), {
+            type: 'bar',
+            data: {
+                labels: ['በጫራታ', 'ለምደባ', 'ጠቅላላ'],
+                datasets: [{
+                    label: 'አፈጻጸም %',
+                    data: [91.44, 92.8, 92.74],
+                    backgroundColor: ['#1a4a9e', 'rgb(37,165,47)', 'rgb(27,218,218)'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } } }
+            }
+        });
+
+        // 2. Pie chart: lottery-prepared land, plan vs actual (hectares)
+        new Chart(document.getElementById('lotteryPieChart'), {
+            type: 'pie',
+            data: {
+                labels: ['ክንዉን (34.08 ሄ/ር)', 'ያልተከናወነ (3.19 ሄ/ር)'],
+                datasets: [{
+                    data: [34.0787386, 37.27 - 34.0787386],
+                    backgroundColor: ['#1a4a9e', '#dfe6f3']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // 3. Doughnut chart: allocation land by sector (execution, hectares)
+        new Chart(document.getElementById('allocationDoughnutChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['መኖሪያ', 'ንግድ', 'ኢንዱስትሪ', 'አስተዳደር', 'ማህበራዊ ተቋም', 'የስራ እድል', 'ህብረት ስራ ማህበር', 'ሌሎች'],
+                datasets: [{
+                    data: [98.7998, 4.385, 44.5126, 0.3641, 3.4726, 15.4811, 523.7765, 28.7566],
+                    backgroundColor: [
+                        '#1a4a9e', 'rgb(37,165,47)', 'rgb(27,218,218)', 'rgb(177,15,155)',
+                        '#f4a261', '#e76f51', '#264653', '#2a9d8f'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } } }
+            }
+        });
+    </script>
+
+    <script src="index.js"></script>
+</body>
+
+</html>

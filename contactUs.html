@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        /* Ensure universal box-sizing for perfectly scaling layouts */
+        *,
+        *:before,
+        *:after {
+            box-sizing: border-box;
+        }
+        body{
+            background-color: #cc6339;
+        }
+
+        /* Base Dropdown Container */
+        .contact-dropdown {
+            position: relative;
+            display: inline-block;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* The Action Button */
+        .contact-btn {
+            background-color: #191919;
+            /* Sleek dark theme button */
+            color: #ffffff;
+            padding: 12px 20px;
+            font-size: 16px;
+            /* 16px ensures easy tapping on mobile viewports */
+            font-weight: 500;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+        .contact-btn:hover,
+        .contact-btn:focus {
+            background-color: #333333;
+            outline: none;
+        }
+
+        .contact-btn .arrow {
+            font-size: 11px;
+            transition: transform 0.2s ease;
+        }
+
+        /* Hidden Card Content Container */
+        .contact-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 8px;
+            background-color: #ffffff;
+            width: 640px;
+            max-width: 90vw;
+            border: 1px solid #e5e3dd;
+            border-radius: 8px;
+            box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.12);
+            z-index: 100;
+            padding: 20px;
+        }
+
+        /* Two-column layout: info+map on the left, message form on the right */
+        .contact-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .contact-map {
+            width: 100%;
+            height: 160px;
+            border: 1px solid #e5e3dd;
+            border-radius: 6px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* Show Menu on Hover (Desktop) */
+        .contact-dropdown:hover .contact-content {
+            display: block;
+        }
+
+        .contact-dropdown:hover .contact-btn .arrow {
+            transform: rotate(180deg);
+            /* Flips arrow upward when open */
+        }
+
+        /* Contact Rows Layout */
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+        }
+
+        .contact-item:not(:last-child) {
+            border-bottom: 1px solid #f0efe9;
+            /* Divider line between choices */
+        }
+
+        .contact-icon {
+            font-size: 18px;
+            margin-top: 2px;
+        }
+
+        .contact-item strong {
+            display: block;
+            font-size: 13px;
+            color: #6b6a65;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 2px;
+        }
+
+        .contact-item p {
+            margin: 0;
+            font-size: 15px;
+            color: #191919;
+            line-height: 1.4;
+        }
+
+        .contact-item a {
+            color: #cc6339;
+            /* Claude-inspired warm link color */
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Message Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-form label {
+            font-size: 13px;
+            color: #6b6a65;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: -4px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            font-family: inherit;
+            font-size: 14px;
+            padding: 8px 10px;
+            border: 1px solid #e5e3dd;
+            border-radius: 6px;
+            color: #191919;
+            resize: vertical;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #cc6339;
+        }
+
+        .contact-form textarea {
+            min-height: 70px;
+        }
+
+        .contact-form button {
+            margin-top: 4px;
+            background-color: #cc6339;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .contact-form button:hover {
+            background-color: #b3542f;
+        }
+
+        .form-status {
+            font-size: 13px;
+            color: #6b6a65;
+            min-height: 16px;
+        }
+
+        /* Downloadable Files */
+        .contact-downloads {
+            margin-top: 16px;
+        }
+
+        .contact-downloads strong {
+            display: block;
+            font-size: 13px;
+            color: #6b6a65;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .download-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .download-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border: 1px solid #e5e3dd;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #191919;
+            font-size: 14px;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .download-item:hover {
+            background-color: #f9f8f6;
+            border-color: #cc6339;
+        }
+
+        .download-item .file-icon {
+            font-size: 16px;
+        }
+
+        .download-item .file-name {
+            flex: 1;
+        }
+
+        .download-item .file-type {
+            font-size: 11px;
+            color: #6b6a65;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- MOBILE & TABLET OPTIMIZATIONS --- */
+        @media (max-width: 480px) {
+            .contact-dropdown {
+                width: 100%;
+                /* Spans full horizontal width on tiny screens */
+            }
+
+            .contact-btn {
+                width: 100%;
+                justify-content: space-between;
+                /* Pushes text to left, arrow to right */
+            }
+
+            .contact-content {
+                width: 100%;
+                max-width: 100%;
+                position: relative;
+                /* Stacks seamlessly underneath instead of floating */
+                box-shadow: none;
+                border-top: none;
+                border-radius: 0 0 8px 8px;
+                background-color: #f9f8f6;
+                /* Contrasting off-white background block */
+            }
+
+            .contact-columns {
+                grid-template-columns: 1fr;
+                /* Stack info/map above the form on small screens */
+            }
+
+            /* Forces the dropdown to stay open via toggle or touch interaction states */
+            .contact-dropdown:focus-within .contact-content {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contact-dropdown">
+        <button class="contact-btn" aria-haspopup="true" aria-expanded="false">
+            Contact Us <span class="arrow">▼</span>
+        </button>
+
+        <div class="contact-content">
+            <div class="contact-columns">
+
+                <!-- Left column: contact details + map/directions -->
+                <div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <strong>Phone</strong>
+                            <p><a href="tel:+251582271426">+251 (582) 21426</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <div>
+                            <strong>Email</strong>
+                            <p><a href="mailto:support@example.com">afeworkmuluadmas@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-icon">🏠</span>
+                        <div>
+                            <a href="index.html">Home</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <strong>Address</strong>
+                            <p>Injibara, Awi Zone, Amhara, Ethiopia</p>
+                            <p>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=Injibara,+Ethiopia"
+                                    target="_blank" rel="noopener">
+                                    Get Directions
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-map">
+                        <iframe src="https://www.google.com/maps?q=Injibara,+Ethiopia&output=embed" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade" title="Location map">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Right column: message box -->
+                <form class="contact-form" id="contactForm">
+                    <strong style="font-size:13px;color:#6b6a65;text-transform:uppercase;letter-spacing:.05em;">
+                        Send a Message
+                    </strong>
+
+                    <label for="cf-name">Name</label>
+                    <input type="text" id="cf-name" name="name" placeholder="Your name" required>
+
+                    <label for="cf-email">Email</label>
+                    <input type="email" id="cf-email" name="email" placeholder="you@example.com" required>
+
+                    <label for="cf-message">Message</label>
+                    <textarea id="cf-message" name="message" placeholder="How can we help?" required></textarea>
+
+                    <button type="submit">Send Message</button>
+                    <div class="form-status" id="formStatus"></div>
+
+                    <!-- Downloadable files/resources -->
+                    <div class="contact-downloads">
+                        <strong>Downloads</strong>
+                        <div class="download-list">
+                            <a class="download-item" href="አድሱ_የአ_ብ_ክ_መ_የመሬት_አዋጅ_ቁጥር_310_2018.pdf" download>
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">የመሬት አዋጅ 310/2018</span>
+                                <span class="file-type">PDF</span>
+                            </a>
+                            <a class="download-item" href="files/price-list.pdf" download>
+                                <span class="file-icon">📄</span>
+                                <span class="file-name"></span>
+                                <span class="file-type">PDF</span>
+                            </a>
+                            <a class="download-item" href="files/application-form.docx" download>
+                                <span class="file-icon">📝</span>
+                                <span class="file-name"></span>
+                                <span class="file-type"></span>
+                            </a>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple client-side handling: opens the user's email client with the
+        // form details pre-filled. Swap this out for a real backend/API call
+        // (e.g. fetch() to your server or a service like Formspree) when ready.
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('cf-name').value.trim();
+            const email = document.getElementById('cf-email').value.trim();
+            const message = document.getElementById('cf-message').value.trim();
+            const status = document.getElementById('formStatus');
+
+            const subject = encodeURIComponent('New message from ' + name);
+            const body = encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')');
+
+            window.location.href = 'mailto:support@example.com?subject=' + subject + '&body=' + body;
+
+            status.textContent = 'Opening your email client…';
+        });
+    </script>
+</body>
+
+</html>

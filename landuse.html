@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="am">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የመሬት አጠቃቀም እና ዕቅድ ዝግጅት ቡድን</title>
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --deep-earth: #1a3c2e;
+            /* deep field green */
+            --harvest-gold: #c98a2c;
+            /* wheat / harvest gold */
+            --clay-red: #a8432f;
+            /* terraced-field clay */
+            --parchment: #f6f1e6;
+            /* survey-paper parchment */
+            --ink: #23281f;
+            --line: #ddd3ba;
+        }
+
+        * {
+            font-family: 'Noto Sans Ethiopic', sans-serif;
+        }
+
+        body {
+            background: var(--parchment);
+            color: var(--ink);
+        }
+
+        /* ===== Header / hero ===== */
+        .hero {
+            background:
+                linear-gradient(160deg, rgba(26, 60, 46, 0.94), rgba(26, 60, 46, 0.88)),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 40px);
+            color: #fff;
+            padding: 3.2rem 1.5rem 2.4rem;
+            border-bottom: 6px solid var(--harvest-gold);
+        }
+
+        .hero .eyebrow {
+            letter-spacing: .18em;
+            font-size: .72rem;
+            text-transform: uppercase;
+            color: var(--harvest-gold);
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-weight: 800;
+            font-size: clamp(1.4rem, 3.4vw, 2.2rem);
+            margin: .35rem 0 0;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar-plot {
+            background: var(--deep-earth) !important;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .navbar-plot .nav-link {
+            color: rgba(255, 255, 255, .82) !important;
+            font-weight: 500;
+            font-size: .92rem;
+        }
+
+        .navbar-plot .nav-link:hover,
+        .navbar-plot .nav-link.active {
+            color: var(--harvest-gold) !important;
+        }
+
+        /* ===== Team leader ===== */
+        .leader-ring {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--harvest-gold);
+            box-shadow: 0 8px 22px rgba(26, 60, 46, .25);
+        }
+
+        /* ===== Section labels ===== */
+        .section-eyebrow {
+            font-size: .72rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--clay-red);
+            font-weight: 700;
+            margin-bottom: .25rem;
+        }
+
+        .section-title {
+            font-weight: 800;
+            color: var(--deep-earth);
+            border-bottom: 3px solid var(--harvest-gold);
+            display: inline-block;
+            padding-bottom: .3rem;
+            margin-bottom: 1.3rem;
+        }
+
+        /* ===== Task cards ===== */
+        .task-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--deep-earth);
+            border-radius: .5rem;
+            padding: 1.25rem;
+            height: 100%;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(26, 60, 46, .12);
+        }
+
+        .task-card .task-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--deep-earth);
+            color: var(--harvest-gold);
+            font-weight: 800;
+            font-size: .95rem;
+            margin-bottom: .6rem;
+        }
+
+        .task-card:nth-child(2) {
+            border-left-color: var(--harvest-gold);
+        }
+
+        .task-card:nth-child(2) .task-num {
+            background: var(--harvest-gold);
+            color: var(--deep-earth);
+        }
+
+        .task-card:nth-child(3) {
+            border-left-color: var(--clay-red);
+        }
+
+        .task-card:nth-child(3) .task-num {
+            background: var(--clay-red);
+        }
+
+        .task-card:nth-child(4) {
+            border-left-color: #3d6b52;
+        }
+
+        .task-card:nth-child(4) .task-num {
+            background: #3d6b52;
+        }
+
+        .task-card:nth-child(5) {
+            border-left-color: #7a5a2e;
+        }
+
+        .task-card:nth-child(5) .task-num {
+            background: #7a5a2e;
+        }
+
+        /* ===== Dashboard / stat cards ===== */
+        .stat-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: .6rem;
+            padding: 1.1rem 1.2rem;
+            height: 100%;
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--deep-earth);
+        }
+
+        .stat-card .stat-label {
+            font-size: .82rem;
+            color: #6b6255;
+        }
+
+        .stat-card .stat-badge {
+            font-size: .74rem;
+            font-weight: 700;
+        }
+
+        .chart-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: .6rem;
+            padding: 1.25rem;
+        }
+
+        .chart-card h6 {
+            font-weight: 700;
+            color: var(--deep-earth);
+        }
+
+        .chart-wrap {
+            position: relative;
+            height: 300px;
+        }
+
+        .chart-wrap.tall {
+            height: 380px;
+        }
+
+        /* ===== Report narrative ===== */
+        .report-copy p {
+            line-height: 1.85;
+            color: #3a352b;
+        }
+
+        .report-copy h4,
+        .report-copy h5 {
+            color: var(--deep-earth);
+            font-weight: 800;
+            margin-top: 1.6rem;
+        }
+
+        .report-copy ol li,
+        .report-copy ul li {
+            margin-bottom: .35rem;
+        }
+
+        footer.site-footer {
+            background: var(--deep-earth);
+            color: rgba(255, 255, 255, .75);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .task-card {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body id="lu">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-plot sticky-top">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand text-white fw-bold d-flex align-items-center gap-2" href="index.html">
+                <i class="fa-solid fa-map-location-dot" style="color: var(--harvest-gold);"></i>
+                <span style="font-size:.95rem;">የመሬት አጠቃቀም ቡድን</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navLinks">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="land.html">የመሬት አስተዳደር ቡድን</a></li>
+                    <li class="nav-item"><a class="nav-link" href="landcompo.html">ካሳ ትመና ቡድን</a></li>
+                    <li class="nav-item"><a class="nav-link" href="serving.html">የቅየሳ ቡድን</a></li>
+                    <li class="nav-item"><a class="nav-link" href="investm.html">ኢንቨስትመንት</a></li>
+                    <li class="nav-item"><a class="nav-link" href="urbanland.html">የከተማ መሬት አስተዳደር ቡድን</a></li>
+                    <li class="nav-item"><a class="nav-link" href="infra.html">የመሠረተ ልማት ዲዛይን ቡድን</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html"><i
+                              class="fa-solid fa-house me-1"></i>ዋና ገፅ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero text-center">
+       
+        <h1>እንኳን ወደ መሬት አጠቃቀም እና ዕቅድ ዝግጅት ቡድን በሠላም መጡ!</h1>
+        
+    </header>
+
+    <!-- ===== TEAM LEADER ===== -->
+    <div class="container text-center my-4">
+        <img src="imgefolder/bb.jpg" alt="የቡድኑ መሪ" class="leader-ring">
+        <p class="fw-bold mt-2 mb-0" style="color: var(--deep-earth);">ወ/ሮ ወርቃየሁ አረጋ:-የቡድን መሪ</p>
+    </div>
+
+    <!-- ===== MAIN TASKS ===== -->
+    <main class="container mb-5">
+        <div class="text-center mb-4">
+            <div class="section-eyebrow"></div>
+            <h2 class="section-title">መሬት አጠቃቀም እና ዕቅድ ዝግጅት የሚሠራቸው ዋና ዋና ተግባራት</h2>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-4">
+                <div class="task-card">
+                    <span class="task-num">1</span>
+                    <p class="mb-0 small">የመሬት አጠቃቀም እና አያያዝ ዕቅድ ዝግጅት የተያያዙ መድረኮችን በማመቻቸት ከባለሙያ እስከ የቀበሌ የመሬት አጠቃቀም ኮሜቴ
+                        ድረስ እንዲሁም የመሬት ባለይዞታዎች አጫጭር ሥልጠናዎችን እና ግንዛቤዎችን መፍጠር፡፡ በገጠር መሬት አጠቃቀም ተግባሮች ምርጥ ተሞክሮ መቀመር እና
+                        ማስፋት፡፡</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="task-card">
+                    <span class="task-num">2</span>
+                    <p class="mb-0 small">ጥራት ያለውን የገጠር መሬት አጠቃቀም ዕቅድ በማዘጋጀት ለባለይዞታዎች ማስረከብ እና መሬትን ለታለመለት አላማ እና በያዘው
+                        የመሬት የማልማት አቅም መሠረት እንዲጠቀሙ ማድረግ እንዲሁም ጊዜያቸው ያለፈባቸውን ዕቅዶች መከለስ፡፡</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="task-card">
+                    <span class="task-num">3</span>
+                    <p class="mb-0 small">ሁሉንም የመሬት አጠቃቅም ዕቅድ የተዘጋጀላቸውን ባለይዞታዎችን ወደ ተግባር ማስገባት እና የቅርብ ክትትል እና ቁጥጥር
+                        ማድረግ፡፡</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="task-card">
+                    <span class="task-num">4</span>
+                    <p class="mb-0 small">ከገጠር መሬት አጠቀቀም ዕቅድ መሠረት ካለመፈፀም ጋር በተያየዘ የአጠቃቀም ጥሰት የሚፈፅሙ ባለይዞታዎች ላይ ህጋዊና
+                        አስተዳደራዊ እርምጃዎችን በመውሰድ ህገወጥ አጠቃቀም መቀነስ፡፡</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="task-card">
+                    <span class="task-num">5</span>
+                    <p class="mb-0 small">የመሬት አጠቃቅም ዕቅድ የተዘጋጀላቸውን መረጃ በዘመናዊ የመሬት መረጃ አያያዝ ሥርዓት ጋር በማያያዝ የመረጃ አያያዝ ሥርዓትን
+                        ማሻሻል፡፡</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="container mb-5">
+        <div class="text-center mb-4">
+            <div class="section-eyebrow">2018 በጀት ዓመት</div>
+            <h2 class="section-title">የአፈጻጸም</h2>
+        </div>
+
+        <!-- KPI strip -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card border-start border-4" style="border-color: var(--deep-earth) !important;">
+                    <div class="stat-label">ስልጠና (ድምር)</div>
+                    <div class="stat-value">5,215</div>
+                    <span class="badge stat-badge"
+                        style="background: rgba(26,60,46,.12); color: var(--deep-earth);">ከ3,206 እቅድ &middot;
+                        163%</span>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card border-start border-4" style="border-color: var(--harvest-gold) !important;">
+                    <div class="stat-label">ወደ ተግባር የገቡ (3.1.1)</div>
+                    <div class="stat-value">80,450</div>
+                    <span class="badge stat-badge" style="background: rgba(201,138,44,.15); color:#7a5a2e;">ከ55,155 እቅድ
+                        &middot; 146%</span>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card border-start border-4" style="border-color: var(--clay-red) !important;">
+                    <div class="stat-label">የተወሰደ እርምጃ (ግብ 4)</div>
+                    <div class="stat-value">2,106</div>
+                    <span class="badge stat-badge"
+                        style="background: rgba(168,67,47,.12); color: var(--clay-red);">ከ1,812 እቅድ &middot; 116%</span>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card border-start border-4" style="border-color: #3d6b52 !important;">
+                    <div class="stat-label">የመልካም አስተዳደር ችግር</div>
+                    <div class="stat-value">7 / 9</div>
+                    <span class="badge stat-badge" style="background: rgba(61,107,82,.12); color:#3d6b52;">ተፈትቷል
+                        &middot; 78%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <!-- Bar chart: planned vs achieved this month -->
+            <div class="col-lg-7">
+                <div class="chart-card h-100">
+                    <h6 class="mb-1"><i class="fa-solid fa-chart-column me-2"
+                            style="color: var(--harvest-gold);"></i>የወሩ እቅድ vs ክንውን (በዋና ዋና ተግባራት)</h6>
+                    <div class="text-muted small mb-2">ስልጠና፣ ምክክር ኮንፈረንስ፣ ወደ ተግባር መግባት፣ ክትትልና ቁጥጥር</div>
+                    <div class="chart-wrap tall"><canvas id="monthBarChart"></canvas></div>
+                </div>
+            </div>
+            <!-- Pie: good governance issues -->
+            <div class="col-lg-5">
+                <div class="chart-card h-100">
+                    <h6 class="mb-1"><i class="fa-solid fa-chart-pie me-2" style="color: var(--clay-red);"></i>የመልካም
+                        አስተዳደር ችግሮች</h6>
+                    <div class="text-muted small mb-2">ከ9ኙ ችግሮች ውስጥ የተፈቱ</div>
+                    <div class="chart-wrap tall"><canvas id="governancePie"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <!-- Line chart: cumulative trend across activities -->
+            <div class="col-lg-7">
+                <div class="chart-card h-100">
+                    <h6 class="mb-1"><i class="fa-solid fa-chart-line me-2" style="color: var(--deep-earth);"></i>ድምር
+                        ክንውን (እስከዚህ ወር)</h6>
+                    <div class="text-muted small mb-2">የእቅድ መስመር vs ክንውን መስመር በንዑስ ተግባራት</div>
+                    <div class="chart-wrap tall"><canvas id="trendLineChart"></canvas></div>
+                </div>
+            </div>
+            <!-- Pie: composition of goal 3 sub-tasks -->
+            <div class="col-lg-5">
+                <div class="chart-card h-100">
+                    <h6 class="mb-1"><i class="fa-solid fa-chart-pie me-2" style="color: var(--harvest-gold);"></i>የግብ 3
+                        ክንውን ስብጥር</h6>
+                    <div class="text-muted small mb-2">ያጠናቀቁ vs በጅምር ላይ ያሉ (ድምር)</div>
+                    <div class="chart-wrap tall"><canvas id="goal3Pie"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wide bar: legal/administrative actions breakdown -->
+        <div class="row g-3">
+            <div class="col-12">
+                <div class="chart-card">
+                    <h6 class="mb-1"><i class="fa-solid fa-scale-balanced me-2" style="color: var(--clay-red);"></i>ግብ 4
+                        &mdash; ህጋዊና አስተዳደራዊ እርምጃዎች (ድምር)</h6>
+                    <div class="text-muted small mb-2">የፍርድ ቤት ውሳኔ vs አስተዳደራዊ ውሳኔ ንዑስ ዘርፎች</div>
+                    <div class="chart-wrap"><canvas id="legalBarChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NARRATIVE REPORT (always-visible sections) ===== -->
+    <section class="container mb-5">
+        <div class="text-center mb-4">
+            <div class="section-eyebrow">ዝርዝር ሪፖርት</div>
+            <h2 class="section-title">በ2018 በጀት ዓመት የተከናወኑ ቁልፍና አበይት ተግባራት</h2>
+        </div>
+
+        <div class="report-copy">
+
+            <div class="card mb-3 border-0 shadow-sm">
+                <div class="card-header bg-white" style="border-left: 4px solid var(--harvest-gold);">
+                    <h5 class="mb-0 fw-bold" style="color: var(--deep-earth);">ከቁልፍ ተግባራት አኳያ
+                    </h5>
+                </div>
+                <div id="c1" class="card-body-wrap show">
+                    <div class="card-body">
+                        <p>ለቡድኑ ባለሙያዎች የ2017 2ኛ መንፈቀ አመት የቢኤስሲ ውጤት ተሰጥቷል፡፡ የቀጣይ የ2018 በጀት ዓመት እቅድ የ1ኛ እና የ2ኛ መንፈቀ ዓመት የ6
+                            ወር የቢኤስሲ እቅድ ተሰጥቷል፡፡ የ1ኛ መንፈቀ ዓመት ውጤትም ተሞልቶ ተሰጥቷል፡፡</p>
+                        <p>በዞን ደረጃ የቡድኑን የ5 አመት እቅድ እና የበጀት አመቱን እቅድ አቅደን በመገምገም ወደ ታች በማውረድ እስከ ቀበሌ ድረስ ተደራሽ ማድረግ
+                            ተችሏል፡፡</p>
+                        <p>በዝግጅት ምዕራፍ ወቅት የቁልፍ ተግባራት ማስፈፀሚያ እቅዶችን (የልማት ቡድን እቅድ፣ የዜጎች ቻርተር፣ የቲም ቻርተርና የመልካም አስተዳደር እቅዶች)
+                            በማቀድ በቡድኑ የጋራ በማድረግ በየሩብ ዓመቱ እየተገመገመ ተግባራትን የማከናወን ስራ ተሰርቷል፡፡</p>
+                        <p>ከወረዳ ቡድን መሪዎችና አመራሮች፣ ከአጋር አካላትና ከዞኑ ባለሙያዎች ጋር የ2017 በጀት ዓመት አፈፃፀም ተገምግሞ ከፍተኛ አፈፃፀም ላላቸው
+                            ወረዳዎችም የማበረታቻ ሽልማት ተሰጥቷል፡፡</p>
+                        <p>የአጠቃቀም ቡድን በዞን በአንድ የስራ ቡድን ወንድ 2 ሴት 3 በድምር 5 የሰው ሀይል የተደራጀ ነው፡፡</p>
+                        <p>የእርስ በእርስ መማማር በዚህ በጀት ዓመት 12 ጊዜ ታቅዶ 12 ጊዜ ተከናውኗል፡፡ የተሸፈኑ ርዕሶች የመሬት አጠቃቀም ሞዴል ቀበሌ መፍጠር፣ የመሬት
+                            አጠቃቀም እቅድ ዝግጅትና ትግበራ፣ ገጠር መሬት አስተዳደርና አጠቃቀም አዋጅ፣ የአሰራር ማንዋልና ተያያዥ ጉዳዮችን ያካትታሉ፡፡</p>
+                        <p>ከዚህ የመጡ ለውጦች፡ በባለሙያዎች መካከል የነበረውን የእውቀትና የክህሎት ክፍተት መሙላት፣ የመፈፀም አቅም መጨመር፣ ቅንጅታዊ አሰራር መሻሻል፣
+                            የወረዳዎች ተነሳሽነት መጨመር እና የተሻለ የህግ እውቀት መያዝ ናቸው፡፡</p>
+                        <p>ተግባራት የስራ ግምገማ በዞን ደረጃ 24 ጊዜ ታቅዶ 24 ጊዜ ተከናውኗል፡፡ ለወረዳዎች 12 ጊዜ ቼክ ሊስት ተዘጋጅቶ ተሰጥቷል፡፡ የአካል ድጋፍ 4
+                            ጊዜ ታቅዶ 4 ጊዜ ተከናውኗል፡፡</p>
+                        <p>የመልካም አስተዳደር እቅድ 9 ችግሮች ተለይተው ከታቀዱት ውስጥ 7ቱ ተፈትተዋል፡፡ ያልተፈቱት 2 የላይኛውን አካል ውሳኔ የሚጠይቁ ናቸው፡፡</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3 border-0 shadow-sm">
+                <div class="card-header bg-white" style="border-left: 4px solid var(--harvest-gold);">
+                    <h5 class="mb-0 fw-bold" style="color: var(--deep-earth);">አበይት ተግባራት &mdash; ግብ 1: ስልጠናና ግንዛቤ ማስጨበጫ
+                    </h5>
+                </div>
+                <div id="c2" class="card-body-wrap show">
+                    <div class="card-body">
+                        <p>የአጭር ጊዜ ስልጠና እና የመሬት አጠቃቀም ኮሚቴዎች ማጠናከር በዚህ ወር 501 ታቅዶ 529 ተከናውኗል፤ እስከዚህ ወር 3,206 ታቅዶ 5,215
+                            ተከናውኗል (ከ100% በላይ)፡፡</p>
+                        <p>የምክክር ኮንፈረንስ ከተለያዩ የህብረተሰብ ክፍሎች ጋር በዚህ ወር 1,513 ታቅዶ 2,111 ተከናውኗል፤ እስከዚህ ወር 15,496 ታቅዶ 20,419
+                            ተከናውኗል (ከ100% በላይ)፡፡</p>
+                        <p>የገጠር መሬት አጠቃቀም ምርጥ ተሞክሮዎች መቀመርና ማስፋት በዚህ ወር 5 ታቅዶ 7 ተከናውኗል፤ እስከዚህ ወር 19 ታቅዶ 20 ተከናውኗል
+                            (100%)፡፡ ማስረጃ ተልኳል፡፡</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3 border-0 shadow-sm">
+                <div class="card-header bg-white" style="border-left: 4px solid var(--harvest-gold);">
+                    <h5 class="mb-0 fw-bold" style="color: var(--deep-earth);">ግብ 2: ዕቅድ ዝግጅትና ክለሳ
+                    </h5>
+                </div>
+                <div id="c3" class="card-body-wrap show">
+                    <div class="card-body">
+                        <p>በተለያየ ምክንያት የይዞታ ባለቤትነት ሲቀየር የመሬት አጠቃቀም ዕቅድ ወቅታዊ ማድረግ በዚህ ወር 248 ታቅዶ 299 ተከናውኗል፤ እስከዚህ ወር
+                            2,970 ታቅዶ 4,325 ተከናውኗል (ከ100% በላይ)፡፡</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3 border-0 shadow-sm">
+                <div class="card-header bg-white" style="border-left: 4px solid var(--harvest-gold);">
+                    <h5 class="mb-0 fw-bold" style="color: var(--deep-earth);">ግብ 3: ወደ ተግባር ማስገባትና ተጠቃሚነት
+                    </h5>
+                </div>
+                <div id="c4" class="card-body-wrap show">
+                    <div class="card-body">
+                        <p>በታቀደላቸው ምክረ ሀሳብ እና የአጠቃቀም ለውጥ መሰረት ያጠናቀቁና በጅምር ላይ ያሉ ድምር በዚህ ወር 4,905 ታቅዶ 5,310 ተከናውኗል፤ እስከዚህ
+                            ወር 55,155 ታቅዶ 80,450 ተከናውኗል፡፡</p>
+                        <p>በሁሉም ማሳ ወደ ተግባር የገቡና ያጠናቀቁ እስከዚህ ወር 26,843 ታቅዶ 41,402 ተከናውኗል፡፡ ከዚህ ውስጥ የተሰጣቸውን ምክረ ሀሳብ ብቻ
+                            በመተግበር ያጠናቀቁ 25,495 ታቅዶ 39,575፣ በታቀደላቸው የአጠቃቀም አይነት እቅድና ምክረ ሀሳብ መሰረት ያጠናቀቁ 1,348 ታቅዶ 1,827
+                            ተከናውኗል፡፡</p>
+                        <p>በአጠቃቀም እቅዱ መሰረት በመተግበር ጅምር ላይ ያሉ እስከዚህ ወር 28,312 ታቅዶ 39,048 ተከናውኗል፡፡ በታቀደላቸው ምክረ ሃሳብ መሰረት
+                            በጅምር ላይ ያሉ 22,815 ታቅዶ 30,854፣ በታቀደላቸው የአጠቃቀም ለውጥና ምክረ ሃሳብ መሰረት በጅምር ላይ ያሉ 5,497 ታቅዶ 8,194
+                            ተከናውኗል፡፡</p>
+                        <p>ወደ ተግባር ከማስገባት አኳያ በኤክስኤል በስም ዝርዝር እንዲላክ ጥያቄ ቀርቦ ነበር፤ ዞኑ ከወረዳዎች መረጃውን በሀርድ ኮፒ ይቀበል ስለነበር ለማሳያ
+                            የሚሆኑ ማስረጃዎች በፎቶ ስካን ተደርገው፣ የሰኔ ወር በሶፍት ኮፒ (ጓንጓና አዮ ጓጉሳ ወረዳ) ተልከዋል፡፡</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3 border-0 shadow-sm">
+                <div class="card-header bg-white" style="border-left: 4px solid var(--harvest-gold);">
+                    <h5 class="mb-0 fw-bold" style="color: var(--deep-earth);">ግብ 4: ህጋዊና አስተዳደራዊ እርምጃዎች
+                    </h5>
+                </div>
+                <div id="c5" class="card-body-wrap show">
+                    <div class="card-body">
+                        <p>የክትትልና ቁጥጥር ስራ በመስራት ባልተገበሩ ባለይዞታዎች ላይ የተወሰደ አስተዳደራዊና ህጋዊ እርምጃ በዚህ ወር 189 ታቅዶ 229 ተከናውኗል፤
+                            እስከዚህ ወር 1,812 ታቅዶ 2,106 ተከናውኗል (ከ100% በላይ)፡፡</p>
+                        <p>የፍርድ ቤት ውሳኔ ያገኙ እስከዚህ ወር 1,584 ታቅዶ 1,816 ተከናውኗል፡፡ ከዚህ ውስጥ በታቀደው የአጠቃቀም አይነት ተግባራዊ ያላደረጉ 276
+                            ታቅዶ 328፣ በማሳ ምክረ ሃሳብ ያልፈፀሙ 156 ታቅዶ 186፣ በአጎራባች ማሳ ላይ ጉዳት ያደረሱ 1,152 ታቅዶ 1,302 ተከናውኗል፡፡</p>
+                        <p>አስተዳደራዊ ውሳኔ ያገኙ እስከዚህ ወር 228 ታቅዶ 290 ተከናውኗል፡፡ የቃል ማስጠንቀቂያ 140 ታቅዶ 184፣ የመጀመሪያ የጽሁፍ ማስጠንቀቂያ 88
+                            ታቅዶ 106 ተከናውኗል፡፡</p>
+                        <p>ለምሳሌ የወል መሬት ወደ ሰብል በመቀየርና በአጎራባች ማሳ ላይ ጉዳት በማድረስ 534 ባለይዞታዎች እያንዳንዳቸው በ5,000 ብር ተቀጥተው መሬቱ ወደ
+                            አጠቃቀም እቅዱ እንዲመለስ ተደርጓል፡፡</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3 border-0 shadow-sm">
+                <div class="card-header bg-white" style="border-left: 4px solid var(--harvest-gold);">
+                    <h5 class="mb-0 fw-bold" style="color: var(--deep-earth);">ግብ 5: የመረጃ ሥርዓት ግንባታ
+                    </h5>
+                </div>
+                <div id="c6" class="card-body-wrap show">
+                    <div class="card-body">
+                        <p>የመሬት አጠቃቀም ዕቅድ የተዘጋጀላቸውን መረጃ ወደ ኮምፒውተር ማስገባት በዚህ ወር 19,718 ታቅዶ 20,183 ተከናውኗል፤ እስከዚህ ወር
+                            244,756 ታቅዶ 262,828 ተከናውኗል (ከ100% በላይ)፡፡</p>
+                        <p>ወደ ኮምፒውተር የገባ የባለይዞታዎች ዕቅድ ሲከለስ ወይም በተለያየ ምክንያት ለውጥ ሲፈጠር መረጃውን ወቅታዊ ማድረግ በዚህ ወር 743 ታቅዶ 836
+                            ተከናውኗል፤ እስከዚህ ወር 8,916 ታቅዶ 10,388 ተከናውኗል (ከ100% በላይ)፡፡</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3 border-0 shadow-sm">
+                <div class="card-header bg-white" style="border-left: 4px solid var(--harvest-gold);">
+                    <h5 class="mb-0 fw-bold" style="color: var(--deep-earth);">ጥንካሬዎችና ምርጥ ተሞክሮዎች
+                    </h5>
+                </div>
+                <div id="c7" class="card-body-wrap show">
+                    <div class="card-body">
+                        <p>የሪፎርም ተግባራት ማስፈፀሚያ እቅዶች ታቅደው የጋራ በማድረግ ወደ ስራ ተገብቷል፡፡ የ2017 አፈፃፀም ግምገማ ተደርጎ የ2018 እቅድ ከወረዳ
+                            ኃላፊዎችና ቡድን መሪዎች ጋር በቃል ኪዳን ተደግፎ በየሩብ ዓመቱ ተገምግሟል፡፡</p>
+                        <p>ለቀበሌና ለወረዳ ባለሙያዎች የተደገፈ ስልጠና ተሰጥቷል (ጓንጓ፣ አንከሻ፣ ዚገም፣ ባንጃ እና አዮ ጓጉሳ የተሻለ እንቅስቃሴ ያላቸው ወረዳዎች
+                            ናቸው)፡፡ በሁሉም የገጠር ወረዳዎች ሞዴል ቀበሌ ለመፍጠር እየተሠራ ነው፡፡</p>
+                        <ul>
+                            <li><strong>ጓንጓ ወረዳ</strong> &mdash; አንጓይና ሰሜን ደገራ ቀበሌ፡ የአፈር ለምነት ቴክኖሎጅ (ኮምፖስት) ወደ አጠቃቀም እቅድ
+                                መመለስ</li>
+                            <li><strong>አንከሻ ወረዳ</strong> &mdash; መሰላና ካፍታ ቀበሌ፡ ቦረቦራማ መሬትን በድንጋይ ክትርና ችግኝ ተከላ ማዳን</li>
+                            <li><strong>ባንጃ ወረዳ</strong> &mdash; ዚቅ ጎመርታ፣ ሳንኪት ልደታ ቀበሌ፡ ከእቅድ ውጭ ይጠቀሙበት የነበረ መሬት ወደ እቅድ
+                                መመለስ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3 border-0 shadow-sm">
+                <div class="card-header bg-white" style="border-left: 4px solid var(--harvest-gold);">
+                    <h5 class="mb-0 fw-bold" style="color: var(--deep-earth);">ድክመቶችና ትኩረት የሚሹ ጉዳዮች
+                    </h5>
+                </div>
+                <div id="c8" class="card-body-wrap show">
+                    <div class="card-body">
+                        <p class="mb-2"><strong>ድክመት፡</strong></p>
+                        <ul>
+                            <li>ቢሮው ለታችኛው ተቋም በአካል የድጋፍ ክትትል ስራ አለመስራት</li>
+                            <li>በወቅታዊ የፀጥታ ችግር ምክንያት አንዳንድ ቀበሌዎች ወደ ስራ አለመግባት</li>
+                            <li>ለዞንና ለቀበሌ ባለሙያዎች በወቅቱ ስልጠና አለመሰጠት</li>
+                            <li>የስራ ግብዓቶች አለመሟላት (ዴስክቶፕና ላፕቶፕ)</li>
+                        </ul>
+                        <p class="mb-2 mt-3"><strong>ትኩረት የሚሹ ጉዳዮች፡</strong></p>
+                        <ul>
+                            <li>ከዞን እስከ ቀበሌ ላሉ ባለሙያዎች ስልጠና መስጠት</li>
+                            <li>የክትትልና ድጋፍ ስራን ማጠናከር</li>
+                            <li>የማቴሪያል ድጋፍ ማድረግ</li>
+                            <li>እንደ ሌሎች ዳይሬክቶሬቶች ለአጠቃቀም ቡድን የበጀት ድጋፍ ማድረግ</li>
+                            <li>የስራ መደብ የሚመለከት የአሰራር ማንዋል መላክ</li>
+                            <li>የሰራተኞች የስራ መደብ ማሻሻል</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer py-4 text-center">
+        <p class="copyright mb-0 small">&copy; All Rights Reserved &mdash; የመሬት አጠቃቀም እና ዕቅድ ዝግጅት ቡድን</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@latest/dist/chart.umd.min.js"></script>
+
+    <script>
+        const deepEarth = '#1a3c2e';
+        const gold = '#c98a2c';
+        const clay = '#a8432f';
+        const green2 = '#3d6b52';
+        const line = '#ddd3ba';
+
+        Chart.defaults.font.family = "'Noto Sans Ethiopic', sans-serif";
+        Chart.defaults.color = '#4a4536';
+
+        // 1. Monthly planned vs achieved (grouped bar)
+        new Chart(document.getElementById('monthBarChart'), {
+            type: 'bar',
+            data: {
+                labels: ['ስልጠና', 'ምክክር ኮንፈረንስ', 'ወደ ተግባር (ድምር 3.1.1)', 'ክትትልና ቁጥጥር (4.1)', 'ኮምፒውተር ግብዓት (5.1)'],
+                datasets: [
+                    {
+                        label: 'የወሩ እቅድ',
+                        data: [501, 1513, 4905, 189, 19718],
+                        backgroundColor: line,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'የወሩ ክንውን',
+                        data: [529, 2111, 5310, 229, 20183],
+                        backgroundColor: deepEarth,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, ticks: { callback: v => v.toLocaleString() } },
+                    x: { ticks: { autoSkip: false, font: { size: 10 } } }
+                },
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // 2. Good governance issues pie
+        new Chart(document.getElementById('governancePie'), {
+            type: 'pie',
+            data: {
+                labels: ['የተፈቱ ችግሮች', 'ያልተፈቱ ችግሮች'],
+                datasets: [{
+                    data: [7, 2],
+                    backgroundColor: [green2, clay]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // 3. Cumulative trend line — planned vs achieved across sub-activities
+        new Chart(document.getElementById('trendLineChart'), {
+            type: 'line',
+            data: {
+                labels: ['ስልጠና', 'ምክክር', 'ተሞክሮ', 'ይዞታ ለውጥ', 'ተግባር ማስገባት', 'ክትትል', 'ኮምፒውተር ግብዓት'],
+                datasets: [
+                    {
+                        label: 'ድምር እቅድ',
+                        data: [3206, 15496, 19, 2970, 55155, 1812, 244756].map(v => Math.log10(v + 1) * 1000),
+                        borderColor: line,
+                        backgroundColor: 'rgba(221,211,186,.3)',
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: 3
+                    },
+                    {
+                        label: 'ድምር ክንውን',
+                        data: [5215, 20419, 20, 4325, 80450, 2106, 262828].map(v => Math.log10(v + 1) * 1000),
+                        borderColor: gold,
+                        backgroundColor: 'rgba(201,138,44,.18)',
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: 3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        ticks: { display: false },
+                        title: { display: true, text: '(ሎጋሪዝማዊ መጠን — ለንፅፅር ብቻ)', font: { size: 10 } }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: { enabled: true }
+                }
+            }
+        });
+
+        // 4. Goal 3 composition pie — completed vs in-progress
+        new Chart(document.getElementById('goal3Pie'), {
+            type: 'doughnut',
+            data: {
+                labels: ['ያጠናቀቁ (41,402)', 'በጅምር ላይ ያሉ (39,048)'],
+                datasets: [{
+                    data: [41402, 39048],
+                    backgroundColor: [deepEarth, gold]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // 5. Legal / administrative breakdown (stacked-ish bar)
+        new Chart(document.getElementById('legalBarChart'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    'የአጠቃቀም አይነት ያላደረጉ',
+                    'የማሳ ምክረ ሃሳብ ያልፈፀሙ',
+                    'የአጎራባች ማሳ ጉዳት',
+                    'የቃል ማስጠንቀቂያ',
+                    'የመጀመሪያ ጽሁፍ ማስጠንቀቂያ'
+                ],
+                datasets: [
+                    {
+                        label: 'ድምር እቅድ',
+                        data: [276, 156, 1152, 140, 88],
+                        backgroundColor: line,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'ድምር ክንውን',
+                        data: [328, 186, 1302, 184, 106],
+                        backgroundColor: clay,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { x: { beginAtZero: true } },
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    </script>
+</body>
+
+</html>

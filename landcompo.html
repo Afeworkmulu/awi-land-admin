@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ካሳ ትመና ና መልሶ ማቋቋም ቡድን</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+      
+        
+        /* Page heading */
+        #hc {
+            text-align: center;
+            color: #fff;
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            background-color: rgba(34, 73, 248, 0.341);
+            padding: 18px 20px;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: textMove 15s linear infinite;
+        }
+
+ /* Team leader section */
+        .team-leader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .team-leader img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #1a4a9e;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .team-leader p {
+            margin-top: 12px;
+            font-weight: bold;
+            color: #fff;
+            font-size: 1rem;
+            background: rgba(26, 74, 158, 0.75);
+            padding: 6px 18px;
+            border-radius: 20px;
+        }
+
+
+        /* Content area */
+        .page-content {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .page-content h2 {
+            color: #1a4a9e;
+            margin-bottom: 15px;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+        }
+
+        .page-content p {
+            font-size: clamp(0.88rem, 2vw, 1rem);
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        /* Cards grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+            border-top: 4px solid #1a4a9e;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            line-height: 1.7;
+            color: #222;
+            transition: transform 0.2s;
+        }
+
+        .card:hover { transform: translateY(-4px); }
+        .card:nth-child(2) { border-top-color: rgb(37, 165, 47); }
+        .card:nth-child(3) { border-top-color: rgb(27, 218, 218); }
+        .card:nth-child(4) { border-top-color: rgb(177, 15, 155); }
+
+        /* Tablet */
+        @media (max-width: 768px) {
+            .cards-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            #hc {
+                font-size: 0.85rem;
+                padding: 12px 10px;
+            }
+            .cards-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #hc { animation: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE HEADING -->
+    <header>
+        <h1 id="hc">እንኳን ወደ ካሳ ትመና ና መልሶ ማቋቋም ቡድን በሠላም መጡ!</h1>
+    </header>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="land.html">የመሬት አስተዳደር ቡድን</a></li>
+            <li><a href="landuse.html">የመሬት አጠቃቀም ቡድን</a></li>
+            <li><a href="serving.html">የቅየሳ ቡድን</a></li>
+            <li><a href="investm.html">የመሬት ኢንቨስትመንት ቡድን</a></li>
+            <li><a href="urbanland.html">የከተማ መሬት አስተዳደር ቡድን</a></li>
+            <li><a href="infra.html">የመሬት መሠረተ ልማት ዲዛይን ዝግጅት ቡድን</a></li>
+            <li><a href="index.html">ወደ ዋና ገፅ ይመለሱ</a></li>
+        </ul>
+        <div class="right-side">
+            <div class="icon" onclick="showMenu()" aria-label="More options">☰</div>
+            <div class="menu" id="myMenu">
+                <a href="index.html">🏠 Home</a>
+                <a href="#">⚙️ Services</a>
+                <a href="Gallery.html">📁 Files</a>
+                <a href="contactUs.html">📞 Contact</a>
+            </div>
+        </div>
+    </nav>
+    <!-- TEAM LEADER -->
+    <div class="team-leader">
+        <img src="imgefolder/yenew.jpg" alt="Temporary Leader of the Team">
+        <p>አቶ የኔው ዋሴ<br>የካሳ ትመና እና መልሶ ማቋቋም ቡድን መሪ</p>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="page-content">
+        <h2>ስለ ካሳ ትመና ና መልሶ ማቋቋም ቡድን</h2>
+        <p>በተለያዩ ግዜ መሬት እን መሬት ነክ ሃብቶችን ለህዝብ ጥቅም ለሚውል አገልግሎት ሲፈለግ እና ጥያቄዎች ሲቀርቡ መከታተል የካሳ ትመናን እና የተፈናቃዮችን ካሳ እና የመልሶ የማቋቋም ተግባራን
+        መከታተል እና ድጋፍ የማድረግ ሥራዎችን የሚሰራ ቡድን ነው፡፡</p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <strong>ተግባር 1</strong><br>
+            ለልማታ ተነሺዎች እና ለሚመለከታወቸው አካለት የግንዛቤ ፈጠራ ሥራ ይሰራል፡፡
+            ለልማታ ተነሺዎች መሬት ፍላጎት ያቀረቡ አካላት ወይም ተቋማት በቂ እና መልሶ ሊያቋቁም የሚችል ካሳ እንዲከፍሉ መደገፍ እና መከታተል፡፡
+
+            </div>
+            <div class="card">
+                <strong>ተግባር 2</strong><br>
+            የተሰላን የካሳ መጠን በወቅቱ ለሚመለከታቸው የልማት ተነሺዎች እንዲከፈል ማደርግ መከታታል፡፡
+            </div>
+            <div class="card">
+                <strong>ተግባር 3</strong><br>
+            የልማት ተነሺዎች የመልሶ ማቋቋም ተግባራትን እንዲሰሩ ማድረግ እና መደገፍ፣ የመሥሪያ እና የመሸጫ ቦታ እንዲመቻች መደገፍ እና ማድረግ፡፡
+            </div>
+            <div class="card">
+                <strong>ተግባር 4</strong><br>
+            ለልማት ተነሺዎች የብድር እና የገበያ አገልግሎት እንዲያገኙ መደገፍ ፡፡
+            </div>
+        </div>
+    </main>
+<!--Section report part if ican dot this-->
+<div class="page-content">
+<div class="card" style="text-align: justify; background-color:
+ aquamarine; color: #0a0808; font-family: 'Franklin Gothic Medium', 
+ 'Arial Narrow', Arial, sans-serif;"><h1 style="text-align: center; background-color:
+  rebeccapurple;color: #fff;">በአዊ ብሔ/ አስ/ መሬት መምሪያ የካሳ ም/መ/ማቋቋም ፕ/ዝ/ ቡድን የ2018 በጀት አመት የሰኔ ወር የአፈፃፀም ሪፓርት
+</h1>
+<h3 style="text-align: center; background-color: blueviolet;color: bisque;" >ከቁልፍ ተግባራት አኳያ</h3>
+<h4 style="text-align: center; background-color: blue;color: #fff;">ክትትልና ድጋፍን በተመለከተ፤</h4>
+<p>በዞኑ ባሉ 9 ወረዳዎችና 3 ከተማ አስተዳደሮች ዉስጥ በፀጥታ ችግር ምክንያት የማይደገፉ 1 ወረዳ እና 1 ከተማ አስተዳደር ሲሆኑ ለሁሉም ወረዳ ማለትም 9 ወረዳዎችና 3 ከተማ አስተዳደሮች
+የ2018 በጀት አመት እቅድ እንዲያቅዱ በማድረግ ወደ ተግባር እንዲገቡ ተደርጓል፡፡
+<p>በስራ ላይ ባሉ 8 ወረዳዎችና 3 ከተማ አስተዳደሮች የሰኔ ወር ቸክሊስት በመስጠት ተግባራቱን መከታተል ተችሏል፡፡</p>
+<p>የወርሃዊ የመማማር ስራዎች በስራ ቡድን ደረጃ 12 ጊዜ ተከናዉኗል፡፡
+የስራ ቡድን ዉይይት የተደረገ በቡድኑ 24 ጊዜ ተካሂዷል፡፡
+በቡድኑ ላሉ ፈፃሚዎች የስራ አፈፃፀም ግብረ መልስ 12 ጊዜ ተሰጥቷል፡፡
+</p>
+<h3>1.1 የልማትና የመልካም አስተዳደር ስራዎችን በተመለከተ፤</h3>
+<p> በልማት ምክኒያት ከይዞታቸዉ ለሚነሱ ባለይዞታዎች በመመሪያዉ የተቀመጡ መብቶችን እንዲያገኙ ድጋፍ ማድረግና ካሳ በወቅቱ እንዲከፈላቸዉ፤በዘላቂነት መልሰዉ እንዲቋቋሙ ድጋፍ የተደረገና
+በቸክሊስት፤ ግብረመልስ በመስጠት የተደገፈ ነዉ፡፡</p>
+<p> በአሰራሩ ዙሪያ በሚቀርቡ አቤቱታዎች ህጉ በሚፈቅደዉ መሰረት ወረዳዎች እንዲፈቱ ድጋፍ የተደረገ ሲሆን ካሳ ተሰልቶ ያልተከፈላቸዉን በመለየት ያልተከፈለበትን ምክኒያት ለሚመለከዉ የበላይ
+አካል የማሳወቅ ስራ ተሰርቷል፡፡</p>
+<p> ሰላም ባለባቸዉ ወረዳዎች በጥንካሬ በድክመት በመለየት የተጠቃለለ ግብረ-መልስ የመስጠት ስራ ተሰርቷል፡፡</p>
+
+<div class="card" style="text-align: center;">
+    <h3>የአበይት ተግባራት አፈፃፀም፤</h3>
+</div>
+<div class="cards-grid">
+
+<div class="card">2.1 በልማት ምክኒያት ለሚነሱ የልማት ተነሽዎች በካሳ ክፍያና በዘላቂነት መልሶ ለማቋቋም በህግ ማዕቀፉ ዙሪያ የግንዛቤ መፍጠርና ስልጠና መስጠት እቅድ በዚህ ሩብ 549 ክንዉን በዚህ ሩብ
+504 አስከዚህ ሩብ ዕቅድ 1569 ክንዉን አስከዚህ ወር 10031 አፈፃፀም 100% ነዉ፡፡</div><div class="card">2.2 የልማት ተነሽዎችን ካሳ ማስላት እቅድ በዚህ ሩብ 549 ክንዉን 442 እቅድ እስከዚህ ሩብ 1569 ክንዉን እስከ ዚህ ሩብ 3217 አፈፃፀም 100% ነዉ፤፤</div>
+<div class="card">2.2.1 ለከተማ ማስፋፋት ከላይ ከተገለፀዉ ዉስጥ የሚለቀቅ የመሬት መጠን በዚህ ሩብ እቅድ በሄ/ር 14 የተለቀቀ ክንዉን በዚህ ሩብ 73.42ሄ/ር እስከዚህ ሩብ እቅድ 39ሄ/ር እስከዚህ ሩብ
+ክንዉን 341.46ሄ/ር አፈፃፀሙም 100% ነዉ፤፤</div>
+<div class="card">2.3 ለልማት ተነሽዎች የተገመተ የካሳ መጠን በብር እቅድ በዚህ ሩብ 192,253,200 ብር ክንዉን በዚህ ሩብ 398,470,065.20 ብር እስከዚህ ሩብ እቅድ 549,294,858 ብር
+ክንዉን እስከዚህ ሩብ 1,605,296,190 ብር ሲሆን አፈፃፀሙም 100% ነዉ፤፤</div>
+<div class="card">2.4 ካሳ የባለዞታን እንዲከፈል ማድረግ አቅድ በባለዞታዎች በዚህ ሩብ 549 ክንዉን በዚህ ሩብ 996 አፈፃፀም 100% እስከዚህ ሩብ እቅድ 1569 ክንዉን እስከዚህ ወር 1684 አፈፃፀም
+100% ነዉ፤፤
+2.4.1 የተሰላዉን ካሳ እንዲከፈል ማድረግ በብር እቅድ በዚህሩብ 192,253,200ብር ክንዉን በዚህ ሩብ 645,271,787 ብር አፈፃፀሙም 100% እና እስከዚህ ሩብ እቅድ
+549,294,858 ብር ክንዉን እስከዚህ ሩብ 796,159,616.6 ብር አፈፃፀሙም 100% ነዉ፤፤
+</div>
+</div></div>
+<div class="card" style="text-align: center;">
+    <h3>የመልሶ ማቋቋም ተግባራትን በተመለከተ፡-</h3>
+</div>
+<div class="card"><h1></h1>
+<p><strong> ባላቸዉ ካፒታል መሰረት በተለያዩ የስራ ዘርፎች እንዲሳተፉ ማድረግ፤</strong></p>
+<ul>
+    <li> እቅድ በዚህ ሩብ 329 ክንዉን በዚህ ሩብ 386 አሰከዚህ ሩብ አቅድ 941 ክንዉን አስከ ዚህ 992 አፈፃፀም 100 % ነዉ፡፡</li>
+    <li> ትክ የመኖሪያ ቤት መስሪያ ቦታ መስጠት ለባለይዚታዎች እቅድ በዚህ ሩብ 99 በቁጥር ክንዉን በዚህ ሩብ 4 እስከዚህ ሩብ እቅድ 282 በቁጥር ክንዉን እስከዚህ ሩብ 719 አፈፃፀሙም 100
+    ነዉ፤፤</li>
+     <li> ለልጆች ትክ የመኖሪያ ቤት ቦታ መስጠት እቅድ በዚህ ሩብ 148 በቁጥር ክንዉን በዚህ ሩብ 5 እስከዚህ ሩብ እቅድ በቁጥር 422 ክንዉን እስከዚህ ሩብ 1443 ሲሆን አፈፃፀሙም 100%
+        ነዉ፤፤</li>
+     <li>በከተማ ይዘታ የተነሱና ትክ የመኖሪያ ቤት የተሰጣቸዉ ባለይዞታዎች ወንድ 730 ሴት 212 ደምር 942 በአጠቃላይ ት የመኖሪያ ቤት የተሰጣቸዉ በዚህ ሩብ 951 እስከዚህ ሩብ 3104
+            አፈፃሙም 100% ነዉ፤፤</li>
+     <li> ትክ የእርሻ መሬት የተሰጣቸዉ እቅድ በዚህ ሩብ በቁጥር 48 ክንዉን በዚህ ሩብ 28 እና እስከዚህ ሩብ እቅድ በቁጥር 138 ክንዉን እስከዚህ ሩብ በቁጥር 111 አፈፃፀሙም 81% ነዉ፡፡</li>
+     <li> የስራ መስሪያና የመሸጫ ቦታ የተሰጣቸዉ እቅድ በዚህ ሩብ 51 ክንዉን 83 አፈፃፀም 100% ሲሆን አቅድ እሰከዚህ ሩብ 147 ክንዉን እስከዚህ ሩብ 91 አፈፃፀም 62 % ነዉ፡፡
+                     ለልማት</li>
+     <li> ለልማት ተነሽዎች የብድር አገልግሎት እንዲያገኙ ማድረግ በዚህ ሩብ እቅድ 4 ክንዉን 4 እቅድ በቁጥር እሰከዚህ ሩብ 10 ክንዉን እስከዚህ 43 አፈፃፀሙም 100% ነዉ፤፤</li>
+     <li>የገበያ ትስስር የተፈጠረላቸዉ የልማት ተነሽ ባለይዞታዎች እቅድ በዚህ ሩብ 71 ክንዉን 143አፈፃፀሙም 100% እና እስከዚህ ወር እቅድ 204 ክንዉን 167 አፈፃፀም 82 % ነዉ፡፡</li>
+                  </ul></div>
+<div class="card" style="text-align: center;">
+    <h3>2.6. በካሳ ግምት ምትክና ዘላቂነት መልሶ ማቋቋም አሰራር ዙሪያ ዙሪያ የቀረቡና የተፈቱ አቤቱታዎችን በተመለከተ፡</h3>
+                  <div><p>የቀረበ አቤቱታ በዚህ ሩብ በቁጥር እቅድ 62 የቀረበ 44 ከንዉን እስከዚህ ወር ዕቅድ178 ከንዉን 218 አፈጻጸም100% ነዉ፡፡
+                የተፈታ አቤቱታ በዚህ ሩብ በቁጥር እቅድ 62 ክንዉን 44 እስከዚህ ወር ዕቅድ 178 ክንዉን 179 አፈጻጸም100% ነዉ፡፡
+</p><div class="card" style="background-color: hsl(0, 58%, 51%); color: #fff; text-align: justify;">
+<h2>3.ያጋጠሙ ዋና ዋና ችግሮች </h2>
+<p> ባለፉት አመታት ካሳ ተሰልቶ ሳይከፈላቸዉ ፕሮጀክቶች ወደ ስራ በመግባታቸዉ ባለይዞታዎች ላልተፈለገ እንግልት እየተዳረጉ መሆኑ፤/ ካሳ አለመከፈል</p>
+<p> ካሳ ተሰልቶ ያልተወሰደ የካሳ ሰነድ መኖሩ/ አየሁ፤ ዚገም፤ጃዊ እና ጓንጓ ወረዳዎች/</p>
+<p> አጋር አካላት ለተግባሩ ትኩረት ሰጥተዉ የሚጠበቅባቸዉን ሀላፊነት መወጣት አለመቻል፡፡</p>
+<p> በአዲሱ የካሳ አዋጅ መሰረት የፌድራል ፕሮጀክቶች የካሳ ስሌት የነጠላ ዋጋ አሰራር መመሪያን ክልሉ ፈጥኖ ባለማወረዱ ለስራ መቸገር የሚሉት ዋና ዋናዎች ናቸዉ፡፡</p>
+<p></p>
+<p></p></div></div>
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p class="copyright">&copy; All Rights Reserved</p>
+    </footer>
+<script src="index.js"></script>
+<script>
+    // Dropdown right-side menu
+    function showMenu() {
+        let menu = document.getElementById("myMenu");
+        menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+
+    // Close dropdown if clicked outside
+    document.addEventListener("click", function (e) {
+        let menu = document.getElementById("myMenu");
+        let icon = document.querySelector(".icon");
+        if (!icon.contains(e.target) && !menu.contains(e.target)) {
+            menu.style.display = "none";
+        }
+    });
+</script>
+   
+</body>
+
+</html>

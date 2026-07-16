@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #1B6B3A;
+            --green-light: #2E8B57;
+            --green-pale: #E8F5ED;
+            --gold: #C8952A;
+            --gold-light: #F5E6C8;
+            --text: #1a1a1a;
+            --text-muted: #666;
+            --border: rgba(0, 0, 0, 0.08);
+            --radius: 14px;
+            --white: #fff;
+            --bg: #F5F8F6;
+            --danger: #c0392b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif Ethiopic', 'Ethiopic Halehale', serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+        }
+
+        nav {
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.85);
+            padding: 14px 20px;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.25s;
+        }
+
+        .nav-links button:hover,
+        .nav-links button.active {
+            color: #fff;
+            border-bottom-color: var(--gold);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .page {
+            display: none;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 32px 20px 60px;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gold-light);
+        }
+
+        .section-title i {
+            color: var(--gold);
+        }
+
+        /* FORM CARD */
+        .form-card {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 26px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 24px rgba(27, 107, 58, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 520px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 13.5px;
+            font-family: inherit;
+            background: var(--bg);
+            color: var(--text);
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--green);
+            box-shadow: 0 0 0 4px rgba(27, 107, 58, 0.1);
+            background: #fff;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(27, 107, 58, 0.3);
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(27, 107, 58, 0.38);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .success-msg {
+            display: none;
+            background: var(--green-pale);
+            border: 1px solid var(--green);
+            color: var(--green);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-top: 14px;
+            font-weight: 600;
+        }
+
+        /* CLEAR ALL BUTTON */
+        .clear-all-btn {
+            background: #fff;
+            color: var(--danger);
+            border: 1.5px solid var(--danger);
+            padding: 9px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 12.5px;
+            font-family: inherit;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 18px;
+            transition: all 0.2s;
+        }
+
+        .clear-all-btn:hover {
+            background: var(--danger);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(192, 57, 38, 0.3);
+        }
+
+        /* COMMENTS LIST */
+        .comments-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .comment-box {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .comment-box::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--green), var(--gold));
+        }
+
+        .comment-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.09);
+        }
+
+        .comment-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(27, 107, 58, 0.35);
+        }
+
+        .comment-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .comment-box .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .comment-box .name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .comment-box .loc-badge {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--gold);
+            background: var(--gold-light);
+            padding: 2px 9px;
+            border-radius: 20px;
+            margin-left: 7px;
+        }
+
+        .date-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .comment-box .date {
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--danger);
+            font-size: 14px;
+            padding: 5px 7px;
+            border-radius: 8px;
+            opacity: 0.65;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #fdecea;
+            opacity: 1;
+            transform: scale(1.12);
+        }
+
+        .comment-box .text {
+            font-size: 13.5px;
+            color: var(--text);
+            line-height: 1.7;
+            word-wrap: break-word;
+        }
+
+        .comments-empty {
+            text-align: center;
+            padding: 44px 20px;
+            background: var(--white);
+            border: 1.5px dashed var(--border);
+            border-radius: var(--radius);
+            color: var(--text-muted);
+            font-size: 13.5px;
+        }
+
+        .comments-empty .icon {
+            font-size: 34px;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        /* MODAL (unchanged behavior) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <button onclick="showPage('comments',this)" class="active"><i class="ti ti-message" aria-hidden="true"></i> አስተያየቶች</button>
+        <div class="collapse navbar-collapse" id="navLinks">
+           
+     <li class="nav-item"><a class="nav-link active" href="index.html"><i class="fa-solid fa-house me-1"></i>ዋና
+                        ገፅ</a></li>
+            </ul>
+        </div>
+        </div>
+        <
+    </nav>
+
+    <!-- COMMENTS -->
+    <div id="comments" class="page active">
+        <div class="section-title"><i class="ti ti-message-circle" aria-hidden="true"></i> አስተያየቶችና ጥያቄዎች</div>
+
+        <div class="form-card">
+            <div class="form-row">
+                <div class="form-group"><label>ስምዎ</label><input id="c-name" type="text" placeholder="ሙሉ ስምዎ"></div>
+                <div class="form-group"><label>ወረዳ / ቀበሌ</label><input id="c-loc" type="text" placeholder="አድራሻ"></div>
+            </div>
+            <div class="form-group"><label>አስተያየት / ጥያቄ</label><textarea id="c-text"
+                    placeholder="አስተያየትዎን ወይም ጥያቄዎን ያስገቡ..."></textarea></div>
+            <button class="submit-btn" onclick="postComment()">አስተያየት ያስገቡ</button>
+            <div class="success-msg" id="c-success">✅ አስተያየትዎ ተመዝግቧል። እናመሰግናለን!</div>
+        </div>
+
+        <div class="section-title" style="margin-top:8px"><i class="ti ti-messages" aria-hidden="true"></i> የቀደሙ አስተያየቶች
+        </div>
+
+        <button class="clear-all-btn" onclick="deleteAllComments()"><i class="ti ti-trash" aria-hidden="true"></i> ሁሉንም ሰርዝ</button>
+
+        <div id="comments-list" class="comments-wrap"></div>
+    </div>
+
+    <!-- DEPT MODAL -->
+    <div class="modal-overlay" id="dept-modal"></div>
+
+    <script>
+        const depts = [];
+        const news = [];
+        const services = [];
+        const contacts = [];
+        const savedComments = [];
+
+        function initials(name) {
+            return name.trim().split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+        }
+
+        function renderComments() {
+            const all = [...savedComments, ...(JSON.parse(localStorage.getItem('awi_comments') || '[]'))];
+            const list = document.getElementById('comments-list');
+
+            if (!all.length) {
+                list.innerHTML = `
+          <div class="comments-empty">
+            <i class="ti ti-message-circle-off icon" aria-hidden="true"></i>
+            <div>እስካሁን አስተያየት አልተሰጠም። የመጀመሪያው ይሁኑ!</div>
+          </div>`;
+                return;
+            }
+
+            list.innerHTML = all.map(c => `
+        <div class="comment-box">
+          <div class="comment-avatar">${initials(c.name)}</div>
+          <div class="comment-content">
+            <div class="meta">
+              <span><span class="name">${c.name}</span><span class="loc-badge">${c.loc}</span></span>
+              <span class="date-row">
+                <span class="date">${c.date}</span>
+                ${c.id ? `<button class="delete-btn" onclick="deleteComment('${c.id}')" title="ሰርዝ"><i class="ti ti-trash" aria-hidden="true"></i></button>` : ''}
+              </span>
+            </div>
+            <div class="text">${c.text}</div>
+          </div>
+        </div>`).join('');
+        }
+
+        function postComment() {
+            const name = document.getElementById('c-name').value.trim();
+            const loc = document.getElementById('c-loc').value.trim();
+            const text = document.getElementById('c-text').value.trim();
+            if (!name || !text) { alert('ስምዎና አስተያየቱን ያስገቡ'); return }
+
+            const comments = JSON.parse(localStorage.getItem('awi_comments') || '[]');
+            comments.unshift({
+                id: Date.now().toString(),
+                name,
+                loc: loc || '—',
+                text,
+                date: new Date().toLocaleDateString('am-ET')
+            });
+            localStorage.setItem('awi_comments', JSON.stringify(comments));
+
+            document.getElementById('c-name').value = '';
+            document.getElementById('c-loc').value = '';
+            document.getElementById('c-text').value = '';
+            document.getElementById('c-success').style.display = 'block';
+            setTimeout(() => document.getElementById('c-success').style.display = 'none', 4000);
+            renderComments();
+        }
+
+        function deleteComment(id) {
+            if (!confirm('ይህን አስተያየት መሰረዝ ይፈልጋሉ?')) return;
+            let comments = JSON.parse(localStorage.getItem('awi_comments') || '[]');
+            comments = comments.filter(c => c.id !== id);
+            localStorage.setItem('awi_comments', JSON.stringify(comments));
+            renderComments();
+        }
+
+        function deleteAllComments() {
+            if (!confirm('ሁሉንም አስተያየቶች መሰረዝ እርግጠኛ ነዎት? ይህ ተግባር መመለስ አይቻልም።')) return;
+            localStorage.removeItem('awi_comments');
+            renderComments();
+        }
+
+        function closeModal() { document.getElementById('dept-modal').classList.remove('open') }
+        document.getElementById('dept-modal').addEventListener('click', function (e) { if (e.target === this) closeModal() })
+
+        function showPage(id, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        renderComments();
+    </script>
+
+</body>
+</html>

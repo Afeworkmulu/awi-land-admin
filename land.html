@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="am">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>እንኳን ወደ መሬት አስተዳደር ቡድን መሠላም መጡ!</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@500;700;900&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+    <style>
+        /* =========================================================
+           DESIGN TOKENS — "Cadastral Ledger"
+           Theme: hand-surveyed parcel maps + government ledger paper.
+           Palette: forest (land), clay (soil/boundary ink), harvest gold
+        ========================================================= */
+        :root {
+            --ink: #1F2A20;
+            --forest: #234D35;
+            --forest-deep: #16332423;
+            --forest-deep-solid: #16332F;
+            --clay: #A5643A;
+            --clay-deep: #7E4726;
+            --gold: #C79A2B;
+            --parchment: #F1ECDC;
+            --parchment-line: #E4DAC0;
+            --paper: #FBF9F2;
+            --teal: #2F6E63;
+            --rust: #B4472C;
+            --font-display: "Noto Serif Ethiopic", "Noto Serif", serif;
+            --font-body: "Noto Sans Ethiopic", "Noto Sans", sans-serif;
+            --font-data: "JetBrains Mono", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--ink);
+            background-color: var(--parchment);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .display-font {
+            font-family: var(--font-display);
+        }
+
+        .data-font {
+            font-family: var(--font-data);
+            letter-spacing: 0.2px;
+        }
+
+        /* Cadastral contour-line signature texture, used as a section backdrop */
+        .contour-bg {
+            background-color: var(--parchment);
+            background-image:
+                repeating-linear-gradient(0deg, transparent 0 38px, rgba(35, 77, 53, 0.055) 38px 39px),
+                repeating-linear-gradient(90deg, transparent 0 38px, rgba(35, 77, 53, 0.055) 38px 39px);
+        }
+
+        /* ---------- HERO ---------- */
+        body#inf {
+            min-height: 100vh;
+        }
+
+        .hero-banner {
+            position: relative;
+            background-image: linear-gradient(160deg, rgba(22, 51, 47, 0.88) 0%, rgba(35, 77, 53, 0.80) 55%, rgba(165, 100, 58, 0.55) 100%), url("imge folder/serv1.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-color: var(--forest-deep-solid);
+            color: var(--paper);
+            padding: 30px 18px 26px;
+            overflow: hidden;
+        }
+
+        .hero-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                repeating-linear-gradient(0deg, transparent 0 46px, rgba(199, 154, 43, 0.10) 46px 47px),
+                repeating-linear-gradient(90deg, transparent 0 46px, rgba(199, 154, 43, 0.10) 46px 47px);
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-data);
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid rgba(199, 154, 43, 0.55);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .in {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--paper);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.25rem, 3.4vw, 2.1rem);
+            margin: 0 auto;
+            max-width: 900px;
+            line-height: 1.4;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .navbar-cadastre {
+            background-color: var(--forest-deep-solid);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .navbar-cadastre .nav-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 0;
+            padding: 8px 10px;
+        }
+
+        .navbar-cadastre .nav-links a {
+            display: block;
+            color: var(--paper);
+            text-decoration: none;
+            font-size: 0.86rem;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background-color .15s ease, color .15s ease;
+            white-space: nowrap;
+        }
+
+        .navbar-cadastre .nav-links a:hover,
+        .navbar-cadastre .nav-links a:focus-visible {
+            background-color: var(--gold);
+            color: var(--forest-deep-solid);
+            outline: none;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--paper);
+            font-size: 1.4rem;
+            padding: 8px 14px;
+        }
+
+        .right-side {
+            position: relative;
+            padding: 6px 14px;
+            text-align: end;
+        }
+
+        .right-side .icon {
+            display: inline-block;
+            cursor: pointer;
+            color: var(--paper);
+            font-size: 1.2rem;
+            padding: 6px 10px;
+            border: 1px solid rgba(251, 249, 242, 0.35);
+            border-radius: 8px;
+        }
+
+        .right-side .menu {
+            display: none;
+            position: absolute;
+            right: 14px;
+            top: 44px;
+            background: var(--paper);
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            z-index: 20;
+            min-width: 170px;
+        }
+
+        .right-side .menu a {
+            display: block;
+            padding: 10px 16px;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--parchment-line);
+        }
+
+        .right-side .menu a:last-child {
+            border-bottom: none;
+        }
+
+        .right-side .menu a:hover {
+            background: var(--parchment);
+        }
+
+        @media (max-width: 860px) {
+            .hamburger {
+                display: inline-block;
+            }
+
+            .navbar-cadastre .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .navbar-cadastre .nav-links.open {
+                display: flex;
+            }
+        }
+
+        /* ---------- TEAM LEADER ---------- */
+        .team-leader-wrap {
+            background: var(--paper);
+            padding: 34px 16px 8px;
+        }
+
+        .team-leader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .team-leader img {
+            width: 168px;
+            height: 168px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--gold);
+            box-shadow: 0 10px 24px rgba(22, 51, 47, 0.25);
+            background: var(--parchment-line);
+        }
+
+        .team-leader p {
+            margin-top: 14px;
+            font-weight: 700;
+            color: var(--forest-deep-solid);
+            font-size: 1.02rem;
+            background: var(--parchment);
+            padding: 8px 22px;
+            border-radius: 999px;
+            border: 1px solid var(--parchment-line);
+        }
+
+        /* ---------- ABOUT / CARDS ---------- */
+        .section-title-row {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 6px;
+        }
+
+        .section-eyebrow {
+            font-family: var(--font-data);
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--clay-deep);
+        }
+
+        .section-title {
+            color: var(--forest-deep-solid);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .section-rule {
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            border: none;
+            margin: 10px 0 26px;
+        }
+
+        .task-card {
+            background: var(--paper);
+            border-radius: 12px;
+            padding: 22px 20px;
+            border-top: 4px solid var(--forest);
+            box-shadow: 0 4px 14px rgba(22, 51, 47, 0.08);
+            height: 100%;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 26px rgba(22, 51, 47, 0.16);
+        }
+
+        .task-card .task-index {
+            font-family: var(--font-data);
+            font-size: 0.75rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .task-card strong {
+            color: var(--forest-deep-solid);
+        }
+
+        .task-card:nth-child(2) {
+            border-top-color: var(--teal);
+        }
+
+        .task-card:nth-child(3) {
+            border-top-color: var(--clay);
+        }
+
+        .task-card:nth-child(4) {
+            border-top-color: var(--rust);
+        }
+
+        /* ---------- DASHBOARD ---------- */
+        .dashboard-section {
+            padding: 50px 0 60px;
+        }
+
+        .stat-card {
+            background: var(--forest-deep-solid);
+            color: var(--paper);
+            border-radius: 12px;
+            padding: 20px 18px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(199, 154, 43, 0.25);
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            right: -18px;
+            top: -18px;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(199, 154, 43, 0.14);
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.78rem;
+            color: #CFE3D6;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card .stat-value {
+            font-family: var(--font-data);
+            font-weight: 700;
+            font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+            color: var(--gold);
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card .stat-sub {
+            font-size: 0.74rem;
+            color: #B9CFC0;
+            margin-top: 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chart-card {
+            background: var(--paper);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(22, 51, 47, 0.08);
+            border: 1px solid var(--parchment-line);
+            height: 100%;
+        }
+
+        .chart-card h3 {
+            font-size: 1.02rem;
+            color: var(--forest-deep-solid);
+            margin-bottom: 2px;
+        }
+
+        .chart-card .chart-note {
+            font-size: 0.78rem;
+            color: #6b6455;
+            margin-bottom: 14px;
+        }
+
+        .chart-canvas-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        /* ---------- ACCORDION (full report text) ---------- */
+        .report-accordion .accordion-item {
+            background: var(--paper);
+            border: 1px solid var(--parchment-line);
+            margin-bottom: 10px;
+            border-radius: 10px !important;
+            overflow: hidden;
+        }
+
+        .report-accordion .accordion-button {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--forest-deep-solid);
+            background: var(--paper);
+        }
+
+        .report-accordion .accordion-button:not(.collapsed) {
+            background: var(--forest-deep-solid);
+            color: var(--paper);
+        }
+
+        .report-accordion .accordion-button:focus {
+            box-shadow: none;
+        }
+
+        .report-accordion .accordion-button::after {
+            filter: none;
+        }
+
+        .report-accordion p,
+        .report-accordion li {
+            font-size: 0.94rem;
+            line-height: 1.85;
+            color: #2c2a20;
+        }
+
+        .report-accordion li {
+            margin-bottom: 6px;
+        }
+
+        .report-accordion strong {
+            color: var(--clay-deep);
+        }
+
+        /* ---------- FOOTER ---------- */
+        .site-footer {
+            background: var(--forest-deep-solid);
+            color: #CFE3D6;
+            text-align: center;
+            padding: 22px 12px;
+            font-size: 0.85rem;
+            border-top: 3px solid var(--gold);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <header class="hero-banner">
+        <div class="text-center">
+            <span class="hero-eyebrow"><i class="fa-solid fa-map-location-dot"></i>አዊ ብሔረሰብ አስተዳደር ⋅ መሬት
+                መምሪያ</span>
+        </div>
+        <h1 class="in">እንኳን ወደ መሬት አስተዳደር ቡድን በሠላም መጡ!</h1>
+    </header>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-cadastre navbar-expand-lg py-0" aria-label="ዋና ዝርዝር">
+        <div class="container-fluid px-2 d-flex align-items-center">
+            <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="landuse.html">የመሬት አጠቃቀም ቡድን</a></li>
+                <li><a href="landcompo.html">ካሳ ትመና ቡድን</a></li>
+                <li><a href="serving.html">የቅየሳ ቡድን</a></li>
+                <li><a href="investm.html">የመሬት ኢንቨስትመንት ቡድን</a></li>
+                <li><a href="infra.html">የመሬት መሠረተ ልማት ዲዛይን ዝግጅት ቡድን</a></li>
+                <li><a href="urbanland.html">የከተማ መሬት አስተዳደር ቡድን</a></li>
+                <li><a href="index.html">ወደ ዋና ገፅ ይመለሱ</a></li>
+            </ul>
+
+            <!-- Right side dropdown menu -->
+            <div class="right-side ms-auto">
+                <div class="icon" onclick="showMenu()" aria-label="More options">☰</div>
+                <div class="menu" id="myMenu">
+                    <a href="index.html">🏠 Home</a>
+                    <a href="#">⚙️ Services</a>
+                    <a href="Gallery.html">📁 Files</a>
+                    <a href="contactUs.html">📞 Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- TEAM LEADER -->
+    <div class="team-leader-wrap">
+        <div class="team-leader">
+            <img src="imgefolder/photo_2023-07-21_18-31-11.jpg" alt="የቡድን መሪ ፎቶ">
+            <p>አቶ አበራ አየነ<br><span style="font-weight:400; font-size:0.85rem;">ቡድን መሪ</span></p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="contour-bg py-5">
+        <div class="container">
+            <div class="section-title-row">
+            
+            </div>
+            <h2 class="section-title">ስለ መሬት አስተዳደር ቡድን</h2>
+            <hr class="section-rule">
+            <p style="max-width: 900px; line-height: 1.9; color:#2c2a20;">
+                የመሬት አስተዳደር ቡድን የገጠር እና የከተማ መሬቶችን የአጠቃቀም እና የባለይዞታነትን መብት የሚረጋገጥበት ቡድን ነው። ቡድኑ የተለያዩ በመደቦችን አቅፎ የሚገኝ
+                ሲሆን
+                በአጠቃላይ ሰባት ባለሙያዎችን ይዞ ተግባራትን የሚያከናውን ቡድን ነው።
+            </p>
+
+            <div class="row g-4 mt-2">
+                <div class="col-md-6 col-lg-3">
+                    <div class="task-card">
+                        <div class="task-index">ተግባር ⁄ 01</div>
+                        <strong>የአቅም ግንባታ ስልጠና</strong>
+                        <p class="mt-2 mb-0" style="font-size:0.92rem; line-height:1.75;">
+                            የመፈፀም አቅምን ለመገንባት በየደረጃው ለሚገኙ ቋሚ ባለሙያዎች እና የቀበሌ መሬት አስተዳደር ኮሚቴ አባላት አጫጭር ሥልጠናዎች መስጠት፡፡ ለመሬት
+                            ባለይዞታዎች
+                            እና ለባለድርሻ አካላት በህግ ማዕቀፎች ዙሪያ ስልጠና መስጠት፡፡
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="task-card">
+                        <div class="task-index">ተግባር ⁄ 02</div>
+                        <strong>የይዞታ ማረጋገጫ ስርተፊኬት</strong>
+                        <p class="mt-2 mb-0" style="font-size:0.92rem; line-height:1.75;">
+                            በዞናችን የሚገኙ የከተማ አስተዳደሮች እና የገጠር ወረዳዎች የመሬት ባለይዞታዎች የሁለተኛ ደረጃ የይዞታ ማረጋገጫ ሠርተፊኬት ባለቤት እንዲሆኑ
+                            በማድረግ
+                            የባለይዞታነት እና የመጠቀም መብት ዋስትና ማረጋገጥ፡፡
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="task-card">
+                        <div class="task-index">ተግባር ⁄ 03</div>
+                        <strong>NRLAIS ስርዓት ዝርጋታ</strong>
+                        <p class="mt-2 mb-0" style="font-size:0.92rem; line-height:1.75;">
+                            በሁሉም ወረዳዎች እና ከተማ አስተዳደሮች የዘመናዊ የመሬት አስተዳደር ሥርዓት (NRLAIS) መዘርጋት እና ወደ ተግባር እንዲገባ መከታተል እና
+                            መደገፍ፡፡
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="task-card">
+                        <div class="task-index">ተግባር ⁄ 04</div>
+                        <strong>ዲጂታል የመረጃ ልውውጥ</strong>
+                        <p class="mt-2 mb-0" style="font-size:0.92rem; line-height:1.75;">
+                            የመሬት ግብይቶች፣ ሪፖርቶች እና መሬት ነክ መረጃዎች በዘመናዊ የመረጃ ሥርዓት (RLAIS) አማካኝነት እንዲመዘገቡ እና እንዲያልፉ ማድረግ፡፡
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= REPORT DASHBOARD ================= -->
+    <section class="dashboard-section" style="background: var(--paper);">
+        <div class="container">
+
+            <div class="section-title-row">
+                <span class="section-eyebrow" style="text-align: center;"> <strong><b>ዓመታዊ ሪፖርት</b></strong></strong> </span>
+            </div>
+            <h2 class="section-title">በአዊ/አስ/መሬት መምሪያ የመሬት አስተዳደር ቡድን የ2018 በጀት ዓመት የማጠቃሊየ ሪፖርት</h2>
+            <hr class="section-rule">
+
+            <!-- KPI STAT CARDS -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-label">የተሰጠ 2ኛ ደረጃ ማረጋገጫ (ማሳ)</div>
+                        <div class="stat-value data-font">11,899</div>
+                        <div class="stat-sub">እቅድ 10,908 ⋅ አፈጻፀም 109%</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-label">የተሰበሰበ የብድር መጠን (ብር)</div>
+                        <div class="stat-value data-font">226.18M</div>
+                        <div class="stat-sub">እቅድ 38M ⋅ አፈጻፀም 595%</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-label">የልዩ ልዩ አገልግሎት ገቢ</div>
+                        <div class="stat-value data-font">28.82M</div>
+                        <div class="stat-sub">እቅድ 16M ⋅ አፈጻፀም 180%</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-label">ጠቅላላ የአገልግሎት አፈጻፀም</div>
+                        <div class="stat-value data-font">90.9%</div>
+                        <div class="stat-sub">እቅድ 1,452 ⋅ ክንውን 1,320</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHART ROW 1: Doughnut + Pie -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-5">
+                    <div class="chart-card">
+                        <h3>የግቦች አጠቃላይ አፈጻፀም ሁኔታ</h3>
+                        <p class="chart-note">ከ34ቱ የተለዩ ንዑስ ግቦች መካከል ስንት ከ100% በላይ / በታች እንደተከናወኑ</p>
+                        <div class="chart-canvas-wrap" style="height:260px;">
+                            <canvas id="statusDoughnut"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="chart-card">
+                        <h3>የካዳስተር ተጓዳኝ አገልግሎቶች ክንውን ስርጭት</h3>
+                        <p class="chart-note">የፍርድ ቤት፣ የእዳ ዋስትና፣ የድንበር ክርክር እና ሌሎች ተጓዳኝ አገልግሎቶች ክንውን ብዛት ንጽጽር</p>
+                        <div class="chart-canvas-wrap" style="height:260px;">
+                            <canvas id="servicesPie"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHART ROW 2: Parallel / grouped bar -->
+            <div class="row g-4 mb-4">
+                <div class="col-12">
+                    <div class="chart-card">
+                        <h3>እቅድ እና ክንውን ጎን ለጎን ንጽጽር (የገጠር መሬት ቁልፍ ግቦች)</h3>
+                        <p class="chart-note">የተመረጡ ቁልፍ ግቦች ላይ የእቅድ አምዶች ከክንውን አምዶች ጎን ለጎን ("parallel") ሲነጻጸሩ</p>
+                        <div class="chart-canvas-wrap" style="height:340px;">
+                            <canvas id="parallelBar"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHART ROW 3: Horizontal bar + Line -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-6">
+                    <div class="chart-card">
+                        <h3>የከተማ ካዳስተር ግቦች የአፈጻፀም ምጣኔ (%)</h3>
+                        <p class="chart-note">አረንጓዴ ≥ 90% ⋅ ወርቃማ 70%–90% ⋅ ቀይ &lt; 70%</p>
+                        <div class="chart-canvas-wrap" style="height:420px;">
+                            <canvas id="urbanBar"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="chart-card">
+                        <h3>የገጠር መሬት ግቦች የአፈጻፀም አዝማሚያ (%)</h3>
+                        <p class="chart-note">የቀይ የተቋረጠ መስመር 100% መስፈርትን ያመለክታል</p>
+                        <div class="chart-canvas-wrap" style="height:420px;">
+                            <canvas id="ruralLine"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FULL REPORT TEXT (accordion) -->
+            <div class="section-title-row mt-5">
+                <span class="section-eyebrow">ሙሉ ዝርዝር ሪፖርት</span>
+            </div>
+            <h2 class="section-title">ዝርዝር መረጃ በምድብ</h2>
+            <hr class="section-rule">
+
+            <div class="accordion report-accordion" id="reportAccordion">
+
+                <!-- 1 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#col1">
+                            የቁልፍ ተግባር አፈጻፀም
+                        </button>
+                    </h2>
+                    <div id="col1" class="accordion-collapse collapse show" data-bs-parent="#reportAccordion">
+                        <div class="accordion-body">
+                            <p>• የሁሉም ሠራተኞች ወርሃዊ ግብረመልስ በተከታታይ ተሰርቶ እየተሰጠ ይገኛል</p>
+                            <p>• በበጀት ዓመቱ የተለያዩ የፊዚካል ስራ የአመቱ እቅድ፣ የመልካም አስተዳደር፣ የዜጎች ቻርተር፣ የቲም ቻርተር፣ የእርስ በእርስ መማማሪያ
+                                እቅድ ታቅዷል</p>
+                            <p>• የመፈፀም አቅምን ለመገንባት በየ15 ቀኑ የእርስ በእርስ መማማር ሳይቆራረጥ ይደረጋል</p>
+                            <p>• የአገልግሎት አሰጣጥን በማሻሻል የመልካም አስተዳደር ችግሮች ለመፍታት ተችሏል</p>
+                            <h4 style="font-size:1rem; margin-top:16px;">1.1 ግብ 1 — አጭር ጊዜ ስልጠና መስጠት</h4>
+                            <p>ለባለሙያዎች በተለያዩ ርዕስ ጉዳዮች አጫጭር ስልጠና ለመስጠት እቅድ 636 ክንውን 1,434 አፈፃፀም ከ100% በላይ</p>
+                            <p>ግንዛቤ ፈጠራን በተመለከተ በተለያዩ ርዕስ ጉዳዮች ለተለያዩ አካላት በተግባር የተደገፈ ግንዛቤ ፈጠራ መስራት እቅድ 49,536 ክንውን
+                                1,327,608 አፈፃፀም ከ100% በላይ</p>
+                            <p>የምክክር መድረክ በማዘጋጀት ኮንፈረንስ ማካሄድ፤ በመሬት አስተዳደር እና በመሬት አጠቃቀም ዙሪያ ከተለያዩ የህብረተሰብ ክፍል ጋር ኮንፈረንስ
+                                ለማካሄድ እቅድ 49,788
+                                ክንውን 106,927 አፈፃፀም ከ100% በላይ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#col2">
+                            የመሬት አስተዳደር ተግባራት (ግብ 3, 5, 6)
+                        </button>
+                    </h2>
+                    <div id="col2" class="accordion-collapse collapse" data-bs-parent="#reportAccordion">
+                        <div class="accordion-body">
+                            <p><strong>ግብ 3</strong>፦ ለ1,644 ባለይዞታዎች 10,909 ማሳ የ2ኛ ደረጃ የይዞታ ማረጋገጫ የማሳ ካርታ በመስጠት የይዞታና
+                                የመጠቀም መብት ዋስትና ማረጋገጥ እንዲሁም
+                                የማሳ ካርታን የብድር ዋስትና በማድረግ 3,350 ባለይዞታዎች የብድር ተጠቃሚ እንዲሆኑ ማስቻል፡፡</p>
+                            <p>ለመሬት ባለይዞታዎች የሁለተኛ ደረጃ የይዞታ ማረጋገጫ ደብተርና ካርታ ለመስጠት፦ በባለይዞታ እቅድ 1,644 ክንውን 4,457 አፈጻጸም
+                                ከ100% በላይ፤ በማሳ እቅድ 10,908
+                                ክንውን 11,899 አፈጻጸም ከ100% በላይ ሆኗል፡፡</p>
+                            <p>የ2ኛ ደረጃ የይዞታ ማረጋገጫ ደብተርን የብድር ዋስትና በማድረግ 3,350 ባለይዞታዎች የብድር ተጠቃሚ እንዲሆኑ ማድረግ፡፡ የተበዳሪ
+                                ተጠቃሚነትን ከማረጋገጥ አኳያ እቅድ
+                                3,350 (ወንድ 2,015 ሴት 1,335) ክንውን 3,465 (ወንድ 2,713 ሴት 752) አፈፃፀም ከ100% በላይ፡፡</p>
+                            <p>የተበደሩት የብር መጠን እቅድ 38,000,000 ክንውን 226,180,713 አፈጻጸም ከ100% በላይ ሲሆን ከፍተኛ የሆነበት ምክንያት ከአበዳሪ
+                                ተቋማት ጋር በተደረገው
+                                መግባባት ነው፡፡ ብድር የሰጡ የፋይናንስ ተቋማት፦ ፀደይ ባንክ፣ ቡና ባንክ፣ ውራ፣ ኮከብ፣ ሀሪቡ፣ ሶሰር ናቸው፡፡</p>
+                            <p>የኪራይና ብድር አመቻቾች በቀበሌ ደረጃ መመልመል እቅድ 612 ክንውን 653 አፈጻጸም ከ100% በላይ</p>
+                            <hr>
+                            <p><strong>ግብ 5</strong>፦ የመሬት መረጃ ወደ NRLAIS (ብሔራዊ የገጠር መሬት መረጃ ስርዓት) በማሸጋገር የሚቀርቡትን ሁሉንም
+                                የመሬት ይዞታ ግብይቶች በማረጋገጥ
+                                በAnalogue 257 ባለይዞታ (ባህረ መዝገብ) እና በNRLAIS ሲስተም 12,852 ባለይዞታ በመመዝገብ አገልግሎቱን ማሳለጥ፡፡</p>
+                            <p>• የመሬት ይዞታ ግብይቶች ማረጋገጥና ማጽደቅ በባህረ መዝገብ (Analogue) እቅድ 252 ክንውን 612 አፈፃፀም 100%</p>
+                            <p>• በNRLAIS ወረዳዎች የመሬት ግብይቶች (ልውውጥ፣ ስጦታ፣ ውርስ፣ ኪራይ እና ብድር ውሎች) ተጠቃሚ እቅድ 12,852 (ወ 7,066 ሴ
+                                5,786) ክንውን 11,853 (ወ 8,326
+                                ሴ 3,527) አፈጻጸም 92.2%፤ በማሳ እቅድ 26,309 ክንውን 27,489 አፈጻጸም ከ100% በላይ</p>
+                            <p>• በፈቃደኝነት ላይ የተመሰረተ መሬትን ኩታ ገጠም ማድረግ እቅድ 96 ክንውን 93 አፈጻጸም 96.9%</p>
+                            <hr>
+                            <p><strong>ግብ 6</strong>፦ በገጠር መሬት ያለውን ህገ-ወጥ ተጠቃሚነትን በመከላከል የመልካም አስተዳደር ችግሮችን ለመቀነስ 6,392
+                                አቤቱታና መልካም አስተዳደር ችግሮችን
+                                መፍታት እቅድ 6,392 (ወ 4,801 ሴ 1,584) ክንውን 11,736 (ወ 8,184 ሴ 3,552) አፈጻጸም ከ100% በላይ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#col3">
+                            የመልካም አስተዳደር ተግባራት
+                        </button>
+                    </h2>
+                    <div id="col3" class="accordion-collapse collapse" data-bs-parent="#reportAccordion">
+                        <div class="accordion-body">
+                            <ul class="mb-0">
+                                <li>በተሳሳተ ማስረጃ መሬታቸውን ያጡ ተጋላጭ የህብረተሰብ ክፍሎችን መረጃ በማጣራት ይዞታቸው እንዲመለስላቸው ማድረግ፦ እቅድ (ወ12
+                                    ሴ23) 35 ክንውን (ወ49 ሴ125)
+                                    174 አፈጻጸም ከ100% በላይ</li>
+                                <li>በህገወጥ የተያዘ የወል መሬት ማስመለስ፦ በግለሰብ እቅድ 2,514 ክንውን (ወ2,567 ሴ420) 2,987 አፈጻጸም ከ100% በላይ፤
+                                    የተመለሰ መሬት መጠን እቅድ 611
+                                    ሄ/ር ክንውን 584 ሄ/ር አፈጻጸም 95.6%</li>
+                                <li>ከተመለሰ ትርፍ መሬት ወጣቶችና ሴቶችን ተጠቃሚ ማድረግ፦ እቅድ (ወ1,460 ሴ552) 2,012 ክንውን (ወ3,192 ሴ1,725)
+                                    4,911 አፈጻጸም ከ100% በላይ፤
+                                    የተሰጠ የመሬት መጠን እቅድ 475 ሄ/ር ክንውን 616 ሄ/ር አፈጻጸም ከ100% በላይ</li>
+                                <li>ከመሬት ጋር ተያይዘው የሚነሱ አቤቱታና ቅሬታዎችን መፍታት (የአካባቢና ማህበራዊ ደህንነት ጉዳዮችን ጨምሮ)፦ እቅድ (ወ1,104
+                                    ሴ743) 1,847 ክንውን
+                                    (ወ2,110 ሴ1,389) 3,499 አፈጻጸም ከ100% በላይ</li>
+                                <li>በመሬት ተቋማት በአስተዳደራዊ ውሳኔ አግባብ የተፈቱ ቅሬታዎች፦ እቅድ (ወ132 ሴ96) 218 ክንውን (ወ519 ሴ302) 820
+                                    አፈጻጸም ከ100% በላይ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#col4">
+                            የከተማ ካዳስተር ተግባራት (ግብ 7, 8, 9, 14)
+                        </button>
+                    </h2>
+                    <div id="col4" class="accordion-collapse collapse" data-bs-parent="#reportAccordion">
+                        <div class="accordion-body">
+                            <p><strong>ግብ 7</strong>፦ በበጀት ዓመቱ ውስጥ በከተማ ይዞታዎችን በሰነድ በማረጋገጥ የመሬት ይዞታ መረጃ እንዲኖርና አሰራሩ ከገጠር
+                                መሬት ይዞታ አስተዳደር ጋር ተጣጥሞ
+                                አንድ የኢኮኖሚ ማህበረሰብ መገንባት፡፡</p>
+                            <p>• የስራ አመራር ቦርድና የጋራ ኮሚቴ፣ የሰፈር ታዛቢ፣ የይዞታ አረጋጋጭ ቡድንና ቅሬታ ሰሚ ጉባኤ ማቋቋም እቅድ 122 ክንውን 123 አፈጻጸም
+                                ከ100% በላይ</p>
+                            <p>• የሰፈር ስያሜዎችን መስጠትና በካቢኔ ማጸደቅ እቅድ 80 ክንውን 40 አፈጻጸም 50%</p>
+                            <p>• የይዞታ ማረጋገጥ ውጤት ለህዝብ ይፋ ማድረግ እቅድ 8,000 ክንውን 6,779 አፈጻጸም 84%</p>
+                            <p>• ከባለይዞታዎች የሚቀርቡ ቅሬታዎችና አቤቱታዎች መቀበል እቅድ 400 ክንውን 400 አፈጻጸም 100%</p>
+                            <p>• ይዞታቸው የተረጋገጠላቸው መሆኑን የሚገልጽ ማስረጃ መስጠት እቅድ 8,000 ክንውን 5,604 አፈጻጸም 70.1%</p>
+                            <p>• የይዞታ ማስረጃዎችን ለምዝገባ ሹም ርክክብ ማድረግ እቅድ 8,000 ክንውን 5,604 አፈጻጸም 70.1%</p>
+                            <p>• የይዞታ ፋይሎች/ማህደሮች ርክክብ (ህጋዊ ሰነዶች) እቅድ 8,000 ክንውን 6,015 አፈጻጸም 75.2%</p>
+                            <hr>
+                            <p><strong>ግብ 8</strong>፦ ቁራሽ መሬቶችን በመመዝገብና የባለቤትነት ማረጋገጫ ሰርተፍኬት በማሰራጨት የይዞታ መብትና የንብረት ዋስትና
+                                ማረጋገጥ፡፡</p>
+                            <p>• ይዞታዎችን በወረቀትና በሲስተም መመዝገብ እቅድ 8,000 ክንውን 5,304 አፈጻጸም 66.3%</p>
+                            <p>• የመሬት ይዞታ ማረጋገጫ ሰርተፍኬት ማሰራጨት እቅድ 4,440 ክንውን 3,501 አፈጻጸም 79.6%</p>
+                            <hr>
+                            <p><strong>ግብ 9</strong>፦ ከ3ኛ ወገን ነፃ የሆኑ የመንግስት ቦታዎችን በመመዝገብ ባንክ ማድረግ እና በጊዜያዊነት የተላለፉ
+                                ይዞታዎችን መረጃ ማደራጀት፡፡ እቅድ 72 ክንውን
+                                93.3 አፈጻጸም ከ100% በላይ</p>
+                            <hr>
+                            <p><strong>ግብ 14</strong>፦ ባለይዞታዎችን ልዩ ልዩ አገልግሎቶች በመስጠት ሽፋንን ማሳደግ እና አገልግሎቱን ቀልጣፋና ተደራሽ
+                                ማድረግ፡፡</p>
+                            <p>• ልዩ ልዩ አገልግሎት ገቢ መሰብሰብ እቅድ 16,000,000 ክንውን 28,818,006 ብር አፈጻጸም ከ100% በላይ</p>
+                            <p>• በአልፎ አልፎ ዘዴ ይዞታ ማረጋገጥ እቅድ 46 ክንውን 35 አፈጻጸም 76.1%</p>
+                            <p>• የፍርድ ቤት ምዝገባና ስረዛ አገልግሎት እቅድ 67 ክንውን 134 አፈጻጸም ከ100% በላይ</p>
+                            <p>• የእዳ ዕግዳ ዋስትና ምዝገባና ስረዛ አገልግሎት እቅድ 182 ክንውን 268 አፈጻጸም ከ100% በላይ</p>
+                            <p>• የይዞታ ወሰን/ድንበር ለውጥ አገልግሎት እቅድ 20 ክንውን 30 አፈጻጸም 100%</p>
+                            <p>• የማህደር ሰነድ/ካዳስተር ቅጅ አገልግሎት እቅድ 22 ክንውን 19 አፈጻጸም 86.4%</p>
+                            <p>• የተበላሸና የጠፋ ሰርተፍኬት ምትክ አገልግሎት እቅድ 20 ክንውን 16 አፈጻጸም 86%</p>
+                            <p>• ጠቅላላ የአገልግሎት አሰባሰብ ድምር እቅድ 1,452 ክንውን 1,320 አፈጻጸም 90.9%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#col5">
+                            በጥንካሬ የታዩ ተግባራት
+                        </button>
+                    </h2>
+                    <div id="col5" class="accordion-collapse collapse" data-bs-parent="#reportAccordion">
+                        <div class="accordion-body">
+                            <p>• አላግባብ መሬት የተወሰደባቸውን ተጋላጭ የማህበረሰብ ክፍሎች ከፍትህና ከሚመለከታቸው አጋር አካላት ጋር ተቀራርቦ በመስራት የተሻለ አፈጻጸም
+                                እንዲመዘገብ ተደርጓል፡፡</p>
+                            <p>• አርሶ አደሩ የ2ኛ ደረጃ የይዞታ ማረጋገጫ ደብተርና ካርታ የብድር ዋስትና አድርጎ ከመበደር አኳያ ከአበዳሪ ተቋማት ጋር ተቀራርቦ በመስራት
+                                ከፍተኛ አፈጻጸም ተመዝግቧል፡፡</p>
+                            <p>• የግብይት ስራዎችን በተያዘው እቅድ መሰረት ለመስራት የተደረገው ጥረት የተሻለ ነው፡፡</p>
+                            <p>• የግንዛቤ ፈጠራና የምክክር ኮንፈረንስ ስራ ከወረዳ መሬት ጽ/ቤት ኃላፊዎች ጋር በተደረገ ስምምነት መሰረት ትኩረት ተሰጥቶ ተከናውኗል፡፡
+                            </p>
+                            <p>• በህገወጥ የተወረረ የወል መሬት ከማስመለስ በኩል የተጠቃሚዎችን የባለቤትነት ስሜት በመፍጠርና የህዝብ ንቅናቄ በመፈጠሩ የተሻለ አፈጻጸም
+                                ተመዝግቧል፡፡</p>
+                            <p>• በ2018 በጀት ዓመት ለተለያዩ የአገልግሎት ዘርፍ የሚውል ለ1,403 ተጠቃሚዎች 428.716 ሄ/ር መሬት ማስተላለፍ ተችሏል፡፡</p>
+                            <p>• ከትርፍ መሬት ለወጣቶችና ሴቶች የስራ እድል ለመፍጠር ከስራና ክህሎት ጽ/ቤቶች ጋር ተቀራርቦ በመስራት የተሻለ አፈጻጸም ተመዝግቧል፡፡
+                            </p>
+                            <p>• በየደረጃው የሚቀርቡ የመልካም አስተዳደር ችግሮች ላይ ፈጣን ምላሽ እየተሰጠ ይገኛል፡፡</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#col6">
+                            ያጋጠሙ ችግሮች
+                        </button>
+                    </h2>
+                    <div id="col6" class="accordion-collapse collapse" data-bs-parent="#reportAccordion">
+                        <div class="accordion-body">
+                            <p>ያልተሸጋገሩ ማሳዎችን እና የመረጃ ማጥራት ተግባርን ሙሉ በሙሉ ለማጠናቀቅ በአንዳንድ ወረዳዎች ባሉ ቀበሌዎች የፀጥታ ችግር በመኖሩ
+                                ባለጉዳዮችን ለማግኘት አስቸጋሪ
+                                ሆኗል፡፡</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p class="copyright mb-0">&copy; All Rights Reserved — መሬት አስተዳደር ቡድን</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Dropdown right-side menu
+        function showMenu() {
+            let menu = document.getElementById("myMenu");
+            menu.style.display = (menu.style.display === "block") ? "none" : "block";
+        }
+        document.addEventListener("click", function (e) {
+            let menu = document.getElementById("myMenu");
+            let icon = document.querySelector(".icon");
+            if (icon && menu && !icon.contains(e.target) && !menu.contains(e.target)) {
+                menu.style.display = "none";
+            }
+        });
+
+        // Hamburger toggle for main nav links
+        const hamburgerBtn = document.getElementById("hamburgerBtn");
+        const navLinks = document.getElementById("navLinks");
+        if (hamburgerBtn && navLinks) {
+            hamburgerBtn.addEventListener("click", () => {
+                navLinks.classList.toggle("open");
+                const expanded = navLinks.classList.contains("open");
+                hamburgerBtn.setAttribute("aria-expanded", expanded);
+            });
+        }
+
+        /* =========================================================
+           CHART.JS CONFIG — palette pulled from the page design tokens
+        ========================================================= */
+        const cForest = "#234D35";
+        const cTeal = "#2F6E63";
+        const cGold = "#C79A2B";
+        const cClay = "#A5643A";
+        const cRust = "#B4472C";
+        const cInk = "#1F2A20";
+        const cGridLn = "rgba(31,42,32,0.08)";
+
+        Chart.defaults.font.family = "'Noto Sans Ethiopic','Noto Sans',sans-serif";
+        Chart.defaults.color = cInk;
+
+        /* 1. Doughnut — overall goal status (computed from all 34 reported sub-metrics) */
+        new Chart(document.getElementById('statusDoughnut'), {
+            type: 'doughnut',
+            data: {
+                labels: ['ከ100% በላይ የተከናወኑ ግቦች', 'ከ100% በታች የተከናወኑ ግቦች'],
+                datasets: [{
+                    data: [20, 14],
+                    backgroundColor: [cForest, cClay],
+                    borderColor: '#FBF9F2',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                cutout: '62%',
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        /* 2. Pie — composition of itemised cadastre-related services (actual counts) */
+        new Chart(document.getElementById('servicesPie'), {
+            type: 'pie',
+            data: {
+                labels: ['የእዳ ዋስትና ምዝገባ (268)', 'የፍርድ ቤት ምዝገባ (134)', 'የድንበር ክርክር (30)', 'አልፎ አልፎ ማረጋገጥ (35)', 'ማህደር ቅጅ (19)', 'ተበላሸ ሰርተፍኬት ምትክ (16)'],
+                datasets: [{
+                    data: [268, 134, 30, 35, 19, 16],
+                    backgroundColor: [cForest, cTeal, cGold, cClay, cRust, '#7E4726']
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10.5 } } } }
+            }
+        });
+
+        /* 3. Parallel / grouped bar — plan vs actual for selected key rural goals */
+        new Chart(document.getElementById('parallelBar'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    '2ኛ ደረጃ ማረጋገጫ (ባለይዞታ)',
+                    'NRLAIS ግብይት (ባለይዞታ)',
+                    'የወል መሬት ማስመለስ',
+                    'ወጣት/ሴቶች ተጠቃሚ',
+                    'አቤቱታ አፈታት'
+                ],
+                datasets: [
+                    {
+                        label: 'እቅድ',
+                        data: [1644, 12852, 2514, 2012, 1847],
+                        backgroundColor: cGold,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'ክንውን',
+                        data: [4457, 11853, 2987, 4911, 3499],
+                        backgroundColor: cForest,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { grid: { color: cGridLn }, ticks: { callback: v => v.toLocaleString() } }
+                },
+                plugins: { legend: { position: 'top' } }
+            }
+        });
+
+        /* 4. Horizontal bar — urban cadastre performance % with threshold colouring */
+        const urbanLabels = [
+            'ቦርድ/ኮሚቴ ማቋቋም', 'የሰፈር ስያሜ', 'ውጤት ይፋ ማድረግ', 'ቅሬታ መቀበል',
+            'ማስረጃ መስጠት', 'ርክክብ ለምዝገባ ሹም', 'ፋይል ርክክብ', 'ምዝገባ (ወረቀት/ሲስተም)',
+            'ሰርተፍኬት ስርጭት', 'ጊዜያዊ ይዞታ', 'ገቢ አሰባሰብ', 'አልፎ አልፎ ማረጋገጥ',
+            'ፍርድ ቤት ምዝገባ', 'እዳ ዋስትና', 'ድንበር ክርክር', 'ማህደር ቅጅ', 'ሰርተፍኬት ምትክ', 'ጠቅላላ ድምር'
+        ];
+        const urbanValues = [100.8, 50, 84.7, 100, 70.1, 70.1, 75.2, 66.3, 78.9, 129.6, 180.1, 76.1, 100, 100, 150, 86.4, 80, 90.9];
+        const urbanColors = urbanValues.map(v => v >= 90 ? cForest : (v >= 70 ? cGold : cRust));
+
+        new Chart(document.getElementById('urbanBar'), {
+            type: 'bar',
+            data: {
+                labels: urbanLabels,
+                datasets: [{
+                    label: 'አፈጻፀም (%)',
+                    data: urbanValues,
+                    backgroundColor: urbanColors,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { color: cGridLn }, ticks: { callback: v => v + '%' } },
+                    y: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        /* 5. Line chart — rural land KPI performance trend across goals, with 100% reference line */
+        const ruralLabels = [
+            '2ኛ ደረጃ (ባለይዞታ)', '2ኛ ደረጃ (ማሳ)', 'ብድር ተጠቃሚ', 'ኪራይ/ብድር አመቻች',
+            'NRLAIS (ባለይዞታ)', 'NRLAIS (ማሳ)', 'ኩታ ገጠም', 'ህገወጥነት መከላከል',
+            'ይዞታ መልሶ መስጠት', 'የወል መሬት (ግለሰብ)', 'የወል መሬት (ሄ/ር)',
+            'ወጣት/ሴቶች (ቁጥር)', 'ወጣት/ሴቶች (ሄ/ር)', 'አቤቱታ አፈታት', 'አስተዳደራዊ ቅሬታ'
+        ];
+        const ruralValues = [271, 109, 103.4, 106.7, 92.2, 104.5, 96.9, 183.6, 497, 118.8, 95.6, 244.1, 129.7, 189.4, 376.1];
+
+        new Chart(document.getElementById('ruralLine'), {
+            type: 'line',
+            data: {
+                labels: ruralLabels,
+                datasets: [
+                    {
+                        label: 'አፈጻፀም (%)',
+                        data: ruralValues,
+                        borderColor: cForest,
+                        backgroundColor: 'rgba(35,77,53,0.12)',
+                        pointBackgroundColor: cGold,
+                        pointBorderColor: cForest,
+                        pointRadius: 4,
+                        tension: 0.32,
+                        fill: true
+                    },
+                    {
+                        label: '100% መስፈርት',
+                        data: new Array(ruralLabels.length).fill(100),
+                        borderColor: cRust,
+                        borderDash: [6, 5],
+                        pointRadius: 0,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false }, ticks: { font: { size: 9.5 }, maxRotation: 60, minRotation: 45 } },
+                    y: { grid: { color: cGridLn }, ticks: { callback: v => v + '%' } }
+                },
+                plugins: { legend: { position: 'top' } }
+            }
+        });
+    </script>
+</body>
+
+</html>
