@@ -179,11 +179,29 @@
             transform: translateY(0);
         }
 
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
         .success-msg {
             display: none;
             background: var(--green-pale);
             border: 1px solid var(--green);
             color: var(--green);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-top: 14px;
+            font-weight: 600;
+        }
+
+        .error-msg {
+            display: none;
+            background: #fdecea;
+            border: 1px solid var(--danger);
+            color: var(--danger);
             padding: 12px 16px;
             border-radius: 10px;
             font-size: 13px;
@@ -394,8 +412,9 @@
             </div>
             <div class="form-group"><label>አስተያየት / ጥያቄ</label><textarea id="c-text"
                     placeholder="አስተያየትዎን ወይም ጥያቄዎን ያስገቡ..."></textarea></div>
-            <button class="submit-btn" onclick="postComment()">አስተያየት ያስገቡ</button>
+            <button class="submit-btn" id="submit-btn" onclick="postComment()">አስተያየት ያስገቡ</button>
             <div class="success-msg" id="c-success">✅ አስተያየትዎ ተመዝግቧል። እናመሰግናለን!</div>
+            <div class="error-msg" id="c-error">⚠️ ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።</div>
         </div>
 
         <div class="section-title" style="margin-top:8px"><i class="ti ti-messages" aria-hidden="true"></i> የቀደሙ አስተያየቶች
@@ -403,28 +422,61 @@
 
         <button class="clear-all-btn" onclick="deleteAllComments()"><i class="ti ti-trash" aria-hidden="true"></i> ሁሉንም ሰርዝ</button>
 
-        <div id="comments-list" class="comments-wrap"></div>
+        <div id="comments-list" class="comments-wrap">
+            <div class="comments-empty">
+                <i class="ti ti-message-circle-off icon" aria-hidden="true"></i>
+                <div>በመጫን ላይ...</div>
+            </div>
+        </div>
     </div>
 
     <!-- DEPT MODAL -->
     <div class="modal-overlay" id="dept-modal"></div>
 
+    <!-- ================================================================
+         FIREBASE SETUP
+         1. Go to https://console.firebase.google.com
+         2. Create a free project (no credit card needed)
+         3. Add a "Web app" inside the project -> copy the firebaseConfig object it gives you
+         4. Paste your own values into firebaseConfig below, replacing the placeholders
+         5. In the Firebase console, go to "Realtime Database" -> Create Database ->
+            start in TEST MODE (or use the rules Claude gave you separately)
+    ================================================================= -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
     <script>
-        const depts = [];
-        const news = [];
-        const services = [];
-        const contacts = [];
-        const savedComments = [];
+        // ---- PASTE YOUR OWN FIREBASE CONFIG HERE ----
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+            projectId: "YOUR_PROJECT",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        const commentsRef = db.ref('awi_comments');
 
         function initials(name) {
             return name.trim().split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
         }
 
-        function renderComments() {
-            const all = [...savedComments, ...(JSON.parse(localStorage.getItem('awi_comments') || '[]'))];
-            const list = document.getElementById('comments-list');
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
 
-            if (!all.length) {
+        // ---- Live listener: updates for EVERY visitor automatically ----
+        commentsRef.orderByChild('timestamp').on('value', (snapshot) => {
+            const list = document.getElementById('comments-list');
+            const data = snapshot.val();
+
+            if (!data) {
                 list.innerHTML = `
           <div class="comments-empty">
             <i class="ti ti-message-circle-off icon" aria-hidden="true"></i>
@@ -433,58 +485,81 @@
                 return;
             }
 
-            list.innerHTML = all.map(c => `
+            // Convert to array, newest first
+            const entries = Object.entries(data).sort((a, b) => b[1].timestamp - a[1].timestamp);
+
+            list.innerHTML = entries.map(([key, c]) => `
         <div class="comment-box">
           <div class="comment-avatar">${initials(c.name)}</div>
           <div class="comment-content">
             <div class="meta">
-              <span><span class="name">${c.name}</span><span class="loc-badge">${c.loc}</span></span>
+              <span><span class="name">${escapeHtml(c.name)}</span><span class="loc-badge">${escapeHtml(c.loc)}</span></span>
               <span class="date-row">
                 <span class="date">${c.date}</span>
-                ${c.id ? `<button class="delete-btn" onclick="deleteComment('${c.id}')" title="ሰርዝ"><i class="ti ti-trash" aria-hidden="true"></i></button>` : ''}
+                <button class="delete-btn" onclick="deleteComment('${key}')" title="ሰርዝ"><i class="ti ti-trash" aria-hidden="true"></i></button>
               </span>
             </div>
-            <div class="text">${c.text}</div>
+            <div class="text">${escapeHtml(c.text)}</div>
           </div>
         </div>`).join('');
-        }
+        }, (err) => {
+            console.error('Firebase read error:', err);
+            document.getElementById('c-error').textContent = '⚠️ አስተያየቶችን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ።';
+            document.getElementById('c-error').style.display = 'block';
+        });
 
         function postComment() {
             const name = document.getElementById('c-name').value.trim();
             const loc = document.getElementById('c-loc').value.trim();
             const text = document.getElementById('c-text').value.trim();
-            if (!name || !text) { alert('ስምዎና አስተያየቱን ያስገቡ'); return }
+            const btn = document.getElementById('submit-btn');
+            const errorEl = document.getElementById('c-error');
+            const successEl = document.getElementById('c-success');
 
-            const comments = JSON.parse(localStorage.getItem('awi_comments') || '[]');
-            comments.unshift({
-                id: Date.now().toString(),
+            errorEl.style.display = 'none';
+            successEl.style.display = 'none';
+
+            if (!name || !text) {
+                alert('ስምዎና አስተያየቱን ያስገቡ');
+                return;
+            }
+
+            btn.disabled = true;
+
+            commentsRef.push({
                 name,
                 loc: loc || '—',
                 text,
+                timestamp: Date.now(),
                 date: new Date().toLocaleDateString('am-ET')
+            }).then(() => {
+                document.getElementById('c-name').value = '';
+                document.getElementById('c-loc').value = '';
+                document.getElementById('c-text').value = '';
+                successEl.style.display = 'block';
+                setTimeout(() => successEl.style.display = 'none', 4000);
+            }).catch((err) => {
+                console.error('Firebase write error:', err);
+                errorEl.style.display = 'block';
+            }).finally(() => {
+                btn.disabled = false;
             });
-            localStorage.setItem('awi_comments', JSON.stringify(comments));
-
-            document.getElementById('c-name').value = '';
-            document.getElementById('c-loc').value = '';
-            document.getElementById('c-text').value = '';
-            document.getElementById('c-success').style.display = 'block';
-            setTimeout(() => document.getElementById('c-success').style.display = 'none', 4000);
-            renderComments();
         }
 
-        function deleteComment(id) {
+        function deleteComment(key) {
             if (!confirm('ይህን አስተያየት መሰረዝ ይፈልጋሉ?')) return;
-            let comments = JSON.parse(localStorage.getItem('awi_comments') || '[]');
-            comments = comments.filter(c => c.id !== id);
-            localStorage.setItem('awi_comments', JSON.stringify(comments));
-            renderComments();
+            commentsRef.child(key).remove().catch((err) => {
+                console.error('Delete error:', err);
+                alert('ስህተት ተፈጥሯል፣ እንደገና ይሞክሩ።');
+            });
         }
 
         function deleteAllComments() {
             if (!confirm('ሁሉንም አስተያየቶች መሰረዝ እርግጠኛ ነዎት? ይህ ተግባር መመለስ አይቻልም።')) return;
-            localStorage.removeItem('awi_comments');
-            renderComments();
+            commentsRef.remove().catch((err) => {
+                console.error('Delete-all error:', err);
+                alert('ስህተት ተፈጥሯል፣ እንደገና ይሞክሩ።');
+            });
         }
 
         function closeModal() { document.getElementById('dept-modal').classList.remove('open') }
@@ -496,8 +571,6 @@
             document.getElementById(id).classList.add('active');
             if (btn) btn.classList.add('active');
         }
-
-        renderComments();
     </script>
 
 </body>
